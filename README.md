@@ -1,53 +1,62 @@
 # My Drink Tracker
 
-Śledzenie spożycia alkoholu w bieżącym tygodniu: logowanie trunków przeliczanych na
-jednostki standardowe (SU), wykres dni tygodnia, limity i ostrzeżenia oraz skalowalny
-widget (2×1 / 2×2 / 4×2) z najważniejszymi informacjami zawsze widocznymi.
+**Alcohol intake (standard drinks) tracker with a weekly widget · Tracker spożycia alkoholu (SU) z tygodniowym widżetem**
 
-Repozytorium zawiera dwa warianty:
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-- **Makiety webowe (TypeScript)** – `src/`, zbudowane w [Lovable](https://lovable.dev)
-  (React + TanStack + Tailwind). Wizualizacja widgetu w trzech rozmiarach i ekranów aplikacji.
-- **Natywna aplikacja Android (Kotlin)** – `android/`, pełne, działające odwzorowanie makiet
-  w Jetpack Compose.
+[![CI](https://github.com/pi0trdotsys/My-Drink-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/My-Drink-Tracker/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/pi0trdotsys/My-Drink-Tracker)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/pi0trdotsys/My-Drink-Tracker)](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest)
+![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
 
-### Podgląd
+Tracking alcohol intake over the current week: logging drinks converted to standard units (SU), a weekday chart, limits and warnings, and a scalable widget (2×1 / 2×2 / 4×2) that keeps the most important information always visible.
 
-Widget w trzech rozmiarach – skalowalny do 2×1 z zachowaniem wszystkich kluczowych informacji:
+The repository contains two variants:
 
-![Widget spożycia alkoholu w rozmiarach 4x2, 2x2 i 2x1](android/docs/widget-sizes.svg)
+- **Web mockups (TypeScript)** – `src/`, built in [Lovable](https://lovable.dev) (React + TanStack + Tailwind). A visualisation of the widget in three sizes and of the app screens.
+- **Native Android app (Kotlin)** – `android/`, a complete, working implementation of the mockups in Jetpack Compose.
+
+## Preview
+
+The widget in three sizes – scalable down to 2×1 while keeping all the key information:
+
+![Alcohol intake widget in sizes 4x2, 2x2 and 2x1](android/docs/widget-sizes.svg)
 
 <table>
   <tr>
-    <td align="center"><img src="android/docs/home.svg" width="240" alt="Ekran Tydzień"><br><sub><b>Tydzień</b> · widget + BAC</sub></td>
-    <td align="center"><img src="android/docs/log.svg" width="240" alt="Ekran Zaloguj"><br><sub><b>Zaloguj</b> · także wstecz</sub></td>
-    <td align="center"><img src="android/docs/settings.svg" width="240" alt="Ekran Ustawienia"><br><sub><b>Ustawienia</b> · kalkulator BAC</sub></td>
+    <td align="center"><img src="android/docs/home.svg" width="240" alt="Week screen"><br><sub><b>Week</b> · widget + BAC</sub></td>
+    <td align="center"><img src="android/docs/log.svg" width="240" alt="Log screen"><br><sub><b>Log</b> · also backdated</sub></td>
+    <td align="center"><img src="android/docs/settings.svg" width="240" alt="Settings screen"><br><sub><b>Settings</b> · BAC calculator</sub></td>
   </tr>
 </table>
 
-Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
+"Week-planning" notifications, with the sound of clinking glasses:
 
-![Powiadomienia z planowaniem tygodnia](android/docs/notifications.svg)
+![Notifications that plan the week](android/docs/notifications.svg)
 
-## 📱 Aplikacja Android (`android/`)
+## Features
 
-W pełni funkcjonalna, natywna apka w Kotlinie odwzorowująca makiety i rozszerzająca je o:
+- **Drink logging** – ready-made types (beer, wine, vodka, whisky, gin, cocktail, prosecco), custom types, volume/strength sliders, an SU converter and an entry history; entries can also be logged backdated.
+- **Limits and statuses** – weekly limit, maximum days with alcohol, a warning threshold, and the statuses `W normie / Uwaga / Przekroczono` (in range / careful / exceeded).
+- **Blood alcohol content (BAC)** – an estimate of per-mille values with the Widmark formula from body weight and sex, with the time to sobriety.
+- **Notifications** – when approaching the limit, after exceeding it, and a weekly summary (WorkManager); notifications that turn the remaining limit into concrete beers.
+- **Home-screen widget** (Glance) – scalable, reads the same data.
+- **Fancy touches** – a golden "shimmer" on the main number, rotating witty lines, a sober-days counter with badges, and notifications with character.
+- **Kropi integration** – every logged drink is also passed to the Kropi hydration app as alcohol (details in [`android/README.md`](android/README.md)).
+- **In-app updates** – checks the latest GitHub release, downloads the APK and verifies its SHA-256, package, version and signature.
+- An experimental 18+ "Grażyna" theme with vulgar humour (opt-in, behind a confirmation).
 
-- **Logowanie trunków** – gotowe typy (piwo, wino, wódka, whisky, gin, drink, prosecco),
-  własne typy, suwaki objętości/mocy, przelicznik SU, historia wpisów.
-- **Limity i statusy** – limit tygodniowy, maks. dni z alkoholem, próg ostrzeżenia,
-  statusy `W normie / Uwaga / Przekroczono`.
-- **Poziom alkoholu we krwi (BAC)** – szacowanie promili wzorem Widmarka na podstawie
-  masy ciała i płci, wraz z czasem do trzeźwości.
-- **Powiadomienia** – przy zbliżaniu do limitu, po jego przekroczeniu oraz cotygodniowe
-  podsumowanie (WorkManager).
-- **Widget na ekran główny** (Glance) – skalowalny, czyta te same dane.
-- **Fancy smaczek** – złoty „shimmer" na głównej liczbie, rotujące dowcipne hasła, licznik
-  trzeźwych dni z odznakami oraz powiadomienia z charakterem.
+The full feature list is in [`android/README.md`](android/README.md).
 
-Stack: Jetpack Compose (Material 3) · Glance · DataStore · WorkManager · minSdk 26 / targetSdk 36.
+## Tech stack
 
-### Budowanie
+- **Android (`android/`):** Kotlin, Jetpack Compose (Material 3), Glance (widget), DataStore, WorkManager. minSdk 26, targetSdk 36.
+- **Web mockups (`src/`):** TypeScript, React, TanStack, Tailwind, built in Lovable.
+- **CI:** GitHub Actions.
+
+## Getting started
+
+Download the ready-made APK from [Releases](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest), or build the Android app yourself:
 
 ```sh
 cd android
@@ -55,28 +64,33 @@ cd android
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Gotowy plik APK dostępny jest też w sekcji [Releases](../../releases).
-Szczegóły w [`android/README.md`](android/README.md).
+Details are in [`android/README.md`](android/README.md).
 
-## 🌐 Makiety webowe (`src/`)
+To run the web mockups you need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
+
+```sh
+git clone https://github.com/pi0trdotsys/My-Drink-Tracker.git
+cd My-Drink-Tracker
+npm i
+npm run dev
+```
+
+## Project status
+
+Active.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Web mockups (`src/`)
 
 This project was built with [Lovable](https://lovable.dev).
 
-## Build with Lovable
+### Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4d99f760-d174-4881-8dd7-f35e587999b1).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
