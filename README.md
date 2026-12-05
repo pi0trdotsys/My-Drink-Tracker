@@ -66,7 +66,7 @@ cd android
 
 Details are in [`android/README.md`](android/README.md).
 
-To run the web mockups you need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
+To run the web mockups you need Node.js and npm - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
 
 ```sh
 git clone https://github.com/pi0trdotsys/My-Drink-Tracker.git
@@ -81,7 +81,7 @@ Active.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
 
 ## Web mockups (`src/`)
 
