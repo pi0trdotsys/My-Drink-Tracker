@@ -90,8 +90,7 @@ export function SettingsMock() {
               </span>
               <span className="flex-1">{d.name}</span>
               <span className="text-xs text-muted-foreground">
-                {d.volumeMl} ml · {d.abv}% ·{" "}
-                {fmt(toUnits(d.volumeMl, d.abv, gramsPerUnit))} SU
+                {d.volumeMl} ml · {d.abv}% · {fmt(toUnits(d.volumeMl, d.abv, gramsPerUnit))} SU
               </span>
               <span className="text-xs text-primary">Edytuj</span>
             </li>

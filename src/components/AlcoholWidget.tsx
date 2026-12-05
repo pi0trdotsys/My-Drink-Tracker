@@ -1,11 +1,5 @@
 import { cn } from "@/lib/utils";
-import {
-  fmt,
-  STATUS_LABEL,
-  statusDetails,
-  type Status,
-  type WeekData,
-} from "@/lib/alcohol";
+import { fmt, STATUS_LABEL, statusDetails, type Status, type WeekData } from "@/lib/alcohol";
 
 const statusBg: Record<Status, string> = {
   ok: "bg-ok",
@@ -129,12 +123,12 @@ function AlertBox({
     <div
       className={cn(
         "rounded-xl border px-3 py-2",
-        status === "over"
-          ? "border-over/50 bg-over/12"
-          : "border-warn/50 bg-warn/12",
+        status === "over" ? "border-over/50 bg-over/12" : "border-warn/50 bg-warn/12",
       )}
     >
-      <div className={cn("flex items-center gap-1.5 text-[11px] font-semibold", statusText[status])}>
+      <div
+        className={cn("flex items-center gap-1.5 text-[11px] font-semibold", statusText[status])}
+      >
         <span aria-hidden className="text-xs leading-none">
           {status === "over" ? "!!" : "!"}
         </span>
@@ -177,7 +171,8 @@ export function AlcoholWidget({
   const shell = cn(
     "relative overflow-hidden rounded-[22px] border border-border bg-card p-4 shadow-lg",
     "before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(120%_100%_at_100%_0%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_60%)]",
-    status === "over" && "border-over/60 shadow-[0_0_0_1px_color-mix(in_oklab,var(--over)_45%,transparent)]",
+    status === "over" &&
+      "border-over/60 shadow-[0_0_0_1px_color-mix(in_oklab,var(--over)_45%,transparent)]",
     status === "warn" && "border-warn/50",
     className,
   );
@@ -202,7 +197,12 @@ export function AlcoholWidget({
             {fmt(total)}
             <span className="text-sm text-muted-foreground">/{week.unitLimit} SU</span>
           </div>
-          <div className={cn("mt-1 flex items-center gap-1 text-[11px] leading-none", statusText[status])}>
+          <div
+            className={cn(
+              "mt-1 flex items-center gap-1 text-[11px] leading-none",
+              statusText[status],
+            )}
+          >
             {status !== "ok" && <span aria-hidden>{status === "over" ? "!!" : "!"}</span>}
             <span className="truncate">
               {drinkingDays}/{week.dayLimit} dni ·{" "}
