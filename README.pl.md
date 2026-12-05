@@ -78,7 +78,7 @@ cd android
 
 Szczegóły w [`android/README.md`](android/README.md).
 
-Do uruchomienia makiet webowych potrzebujesz Node.js i npm — [instalacja przez nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
+Do uruchomienia makiet webowych potrzebujesz Node.js i npm - [instalacja przez nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
 
 ```sh
 git clone https://github.com/pi0trdotsys/My-Drink-Tracker.git
@@ -93,7 +93,7 @@ Aktywny.
 
 ## Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT - zobacz [LICENSE](LICENSE).
 
 ## Makiety webowe (`src/`)
 
