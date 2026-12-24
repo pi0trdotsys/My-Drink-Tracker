@@ -59,7 +59,7 @@ Notifications that help you plan the week:
 
 ### Update
 
-The app looks for a new version when you open it and in the background, at most every 6 hours, and sends one quiet notification per version. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether Drink Tracker may install apps. Your data stays, and after the update the app shows once what is new.
+The app looks for a new version when you open it, at most every 6 hours. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether Drink Tracker may install apps. Your data stays, and after the update the app shows once what is new.
 
 You can also check yourself in **Ustawienia → Aktualizacje** (Settings → Updates), where the history of changes is kept.
 

@@ -12,7 +12,6 @@ import com.devqube.drinktracker.data.Store
 import com.devqube.drinktracker.data.decideNudge
 import com.devqube.drinktracker.data.nudgeInputFor
 import com.devqube.drinktracker.data.voiceFor
-import com.devqube.drinktracker.update.UpdateNotice
 import com.devqube.drinktracker.widget.AlcoholGlanceWidget
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
@@ -28,9 +27,6 @@ class DailyNudgeWorker(context: Context, params: WorkerParameters) : CoroutineWo
     override suspend fun doWork(): Result {
         // Co godzinę odświeżamy widget: rotacja tekstów i komentarze zależne od pory dnia.
         runCatching { AlcoholGlanceWidget().updateAll(applicationContext) }
-
-        // Nowa wersja na GitHubie: pytanie najwyżej co 6 h, powiadomienie raz na wersję.
-        UpdateNotice.newVersion(applicationContext)?.let { Notifier.notifyUpdate(applicationContext, it) }
 
         val store = Store.get(applicationContext)
         val settings = store.snapshotSettings()
