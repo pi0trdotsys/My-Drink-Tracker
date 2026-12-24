@@ -19,6 +19,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.devqube.drinktracker.ui.AppRoot
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.theme.DrinkTrackerTheme
+import com.devqube.drinktracker.update.AppUpdater
 
 class MainActivity : ComponentActivity() {
 
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppUpdater.start(application)
         // Aplikacja jest zawsze ciemna – jasne ikony paska statusu i nawigacji.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),

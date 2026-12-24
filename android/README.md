@@ -61,9 +61,10 @@ Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
   Bez logowania w dwóch aplikacjach. Przełącznik w Ustawieniach → Wpisy.
 - **Dźwięk przy każdym wpisie** (domyślnie włączony) – wyskakujące okienko tylko przy pierwszym wpisie
   tygodnia i pogorszeniu statusu; po wyłączeniu dźwięk gra tylko wtedy.
-- **Aktualizacje z poziomu aplikacji** – Ustawienia → Aktualizacje sprawdza ostatnie wydanie na GitHubie
-  (także w tle, z powiadomieniem raz na wersję), pobiera APK, weryfikuje sumę SHA-256, pakiet, wersję
-  i podpis, po czym oddaje go systemowemu instalatorowi.
+- **Aktualizacje z poziomu aplikacji** – po otwarciu (najwyżej co 6 godzin) aplikacja szuka nowej wersji
+  na GitHubie, także w tle, z powiadomieniem raz na wersję. Przed aktualizacją wypisuje wszystkie zmiany
+  od zainstalowanej wersji, potem pobiera APK, sprawdza sumę SHA-256, pakiet, wersję i podpis i oddaje
+  go instalatorowi Androida. „Co nowego" pokazuje się raz po aktualizacji, a historia zostaje w Ustawieniach.
 - **Widget na ekran główny** (Glance) – skalowalny; czyta te same dane, klik otwiera aplikację.
 - **Fancy smaczek** – złoty „shimmer" przesuwający się po głównej liczbie, rotujące dowcipne
   hasła zależne od statusu, licznik trzeźwych dni z odznakami (🌱⭐🔥🥇🏆) oraz powiadomienia
