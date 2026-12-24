@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
     private var openUpdatesRequests by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        showAppSplash()
         super.onCreate(savedInstanceState)
         AppUpdater.start(application)
         // Aplikacja jest zawsze ciemna – jasne ikony paska statusu i nawigacji.
