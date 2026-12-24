@@ -47,6 +47,7 @@ Powiadomienia, które pomagają zaplanować tydzień:
 - **Kropi:** każdy wpisany trunek trafia też do [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy), aplikacji do picia wody, więc nie wpisujesz go dwa razy.
 - **Aktualizacje z wnętrza aplikacji:** najpierw widzisz wszystkie zmiany, potem aplikacja pobiera, sprawdza i instaluje nową wersję.
 - **Motyw Grażyna (18+):** opcjonalny, włącza się dopiero po potwierdzeniu. Wkurzona żona z patelnią bardzo wulgarnie gdera, żeby pić mniej.
+- **Po polsku i po angielsku:** aplikacja mówi językiem telefonu albo tym, który wybierzesz w ustawieniach.
 
 ## Jak zacząć
 
@@ -133,7 +134,6 @@ Można je też edytować w [Lovable](https://lovable.dev/projects/4d99f760-d174-
 
 Aktywny. Znane ograniczenia:
 
-- Interfejs jest tylko po polsku.
 - Wpisy wsteczne trafiają do Kropi tylko, gdy ma ona wersję 1.14 lub nowszą.
 - Makiety w `src/` niczego nie zapisują.
 

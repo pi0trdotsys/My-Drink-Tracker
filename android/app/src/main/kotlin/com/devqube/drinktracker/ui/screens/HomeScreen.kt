@@ -1,6 +1,7 @@
 package com.devqube.drinktracker.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -109,8 +110,9 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
         BacLevel.IMPAIRED, BacLevel.HIGH -> colors.over
     }
     Card {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Eyebrow(LocalVoice.current.bacEyebrow)
+        Row(Modifier.fillMaxWidth()) {
+            // Przy dużej czcionce napis się zawija, zamiast wchodzić na płeć i masę ciała.
+            Box(Modifier.weight(1f).padding(end = 12.dp)) { Eyebrow(LocalVoice.current.bacEyebrow) }
             Text("${settings.sex.label}, ${settings.weightKg.toInt()} kg", style = MaterialTheme.typography.labelMedium, color = colors.muted)
         }
         Spacer(Modifier.height(8.dp))
@@ -145,7 +147,8 @@ private fun StatRow(total: Double, unitLimit: Double, days: Int, dayLimit: Int, 
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         StatTile("${fmt(total)}", "/ ${unitLimit.toInt()} SU", Modifier.weight(1f))
         StatTile("$days", tr("/ $dayLimit dni", "/ $dayLimit days"), Modifier.weight(1f))
-        StatTile("${Fancy.streakBadge(streak)} $streak", tr("trzeźwych dni", "sober days"), Modifier.weight(1f))
+        // Szerszy kafelek: przy dużej czcionce „trzeźwych” łamało się w połowie słowa.
+        StatTile("${Fancy.streakBadge(streak)} $streak", tr("trzeźwych dni", "sober days"), Modifier.weight(1.3f))
     }
 }
 

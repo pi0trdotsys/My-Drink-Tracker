@@ -10,12 +10,18 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Znak studia na końcu ustawień.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 
+### Poprawki
+- Po zmianie języka w ustawieniach telefonu widget od razu mówi nowym językiem, także przy zamkniętej aplikacji.
+- Przy dużej czcionce teksty na głównym ekranie i w ustawieniach nie wchodzą na siebie i nie łamią się w połowie słowa.
+
 ### English
 
 - The app now speaks English too, Grażyna included. The language follows the phone, and you can pick another one in the settings. Your entries and your own drinks stay as they were.
 - Animated start screen: a glass fills up and a cherry drops in at the end. The NullPointer Studio logo is at the bottom (Android 12 and newer).
 - The studio mark is at the end of the settings.
 - Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+- After you change the language in the phone's settings, the widget speaks the new one right away, also when the app is closed.
+- With a large font, texts on the main screen and in the settings no longer run into each other or break in the middle of a word.
 
 ## 1.4.0
 

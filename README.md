@@ -110,7 +110,7 @@ The blood alcohol level is only an estimate, not a measurement. Don't use it to 
 |---|---|
 | [`android/`](android/README.md) | the app, with a description of all features and of the code |
 | `src/` | web mockups: the widget in three sizes and two app screens, with sample data |
-| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish; the app shows the same text before and after an update |
+| [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish and since 1.5.0 also in English; the app shows the same text before and after an update |
 
 Tests of the app:
 
@@ -134,7 +134,6 @@ They can also be edited in [Lovable](https://lovable.dev/projects/4d99f760-d174-
 
 Active. Known limitations:
 
-- The interface is only in Polish.
 - Backdated entries reach Kropi only if it is version 1.14 or newer.
 - The mockups in `src/` don't save anything.
 
