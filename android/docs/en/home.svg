@@ -54,8 +54,8 @@
 
   <!-- bottom row -->
   <text class="mut" x="38" y="282" font-size="11">3/4 drinking days</text>
-  <rect x="238" y="270" width="64" height="20" rx="10" fill="#45C08A"/>
-  <text x="270" y="284" font-size="10.5" font-weight="600" fill="#0E2C20" text-anchor="middle">Within limits</text>
+  <rect x="218" y="270" width="84" height="20" rx="10" fill="#45C08A"/>
+  <text x="260" y="284" font-size="10.5" font-weight="600" fill="#0E2C20" text-anchor="middle">Within limits</text>
 
   <!-- BAC card -->
   <rect x="22" y="314" width="296" height="94" rx="20" fill="#23252F" stroke="#ffffff1f"/>
