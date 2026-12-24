@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.devqube.drinktracker.StudioBadge
 import com.devqube.drinktracker.data.AppTheme
 import com.devqube.drinktracker.data.DrinkType
 import com.devqube.drinktracker.data.KropiSync
@@ -251,6 +252,8 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier, scrollToUpda
         }
 
         Card { UpdateCard(texts = remember { UpdateTexts(true) }) }
+
+        StudioBadge(color = colors.muted)
 
         Spacer(Modifier.height(8.dp))
     }

@@ -2,6 +2,12 @@
 
 Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
+## 1.5.0
+
+### Nowości
+- Animowany ekran startowy: kieliszek się napełnia, a na koniec wpada do niego wisienka. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
+- Znak studia na końcu ustawień.
+
 ## 1.4.0
 
 ### Ważne
