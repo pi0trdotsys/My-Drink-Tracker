@@ -45,7 +45,8 @@ Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
 - **Limity i statusy** – limit tygodniowy, maks. dni z alkoholem, próg ostrzeżenia,
   statusy `W normie / Uwaga / Przekroczono`.
 - **Poziom alkoholu we krwi (BAC)** – szacowanie promili wzorem Widmarka na podstawie
-  masy ciała i płci, wraz z czasem do trzeźwości.
+  masy ciała i płci, wraz z czasem do trzeźwości. Ostrzeżenie „Nie prowadź" pojawia się od 0,2‰,
+  czyli od polskiego limitu; poniżej aplikacja też odradza jazdę, bo wynik to tylko szacunek.
 - **Powiadomienia** – przy zbliżaniu do limitu, po jego przekroczeniu oraz cotygodniowe
   podsumowanie (WorkManager); powiadomienia przeliczające pozostały limit na konkretne piwa.
 - **Widget na ekran główny** (Glance) – skalowalny, czyta te same dane.

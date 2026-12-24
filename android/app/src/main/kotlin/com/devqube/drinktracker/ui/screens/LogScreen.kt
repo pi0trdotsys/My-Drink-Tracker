@@ -55,6 +55,7 @@ import com.devqube.drinktracker.data.combineDateTime
 import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.formatEntryTime
 import com.devqube.drinktracker.data.formatWhenLabel
+import com.devqube.drinktracker.data.pickerDateMillis
 import com.devqube.drinktracker.data.toUnits
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.Card
@@ -92,10 +93,10 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
     if (showDate) {
         val dateState = rememberDatePickerState(
-            initialSelectedDateMillis = whenMillis ?: System.currentTimeMillis(),
+            initialSelectedDateMillis = pickerDateMillis(whenMillis ?: System.currentTimeMillis()),
             selectableDates = object : SelectableDates {
                 override fun isSelectableDate(utcTimeMillis: Long) =
-                    utcTimeMillis <= System.currentTimeMillis() + 24L * 3600 * 1000
+                    utcTimeMillis <= pickerDateMillis(System.currentTimeMillis())
             },
         )
         DatePickerDialog(
@@ -122,7 +123,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             onDismissRequest = { showTime = false },
             confirmButton = {
                 TextButton(onClick = {
-                    val base = pickedDateUtc ?: System.currentTimeMillis()
+                    val base = pickedDateUtc ?: pickerDateMillis(System.currentTimeMillis())
                     whenMillis = combineDateTime(base, timeState.hour, timeState.minute)
                         .coerceAtMost(System.currentTimeMillis())
                     showTime = false

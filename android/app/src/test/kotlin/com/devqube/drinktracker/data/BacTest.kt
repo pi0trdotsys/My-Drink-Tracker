@@ -83,10 +83,31 @@ class BacTest {
 
     @Test
     fun `levels follow thresholds`() {
-        assertEquals(BacLevel.SOBER, bacLevel(0.05))
-        assertEquals(BacLevel.LIGHT, bacLevel(0.3))
-        assertEquals(BacLevel.IMPAIRED, bacLevel(0.5))
+        assertEquals(BacLevel.SOBER, bacLevel(0.0))
+        assertEquals(BacLevel.LIGHT, bacLevel(0.01))
+        assertEquals(BacLevel.LIGHT, bacLevel(0.19))
+        assertEquals(BacLevel.IMPAIRED, bacLevel(0.2))
+        assertEquals(BacLevel.IMPAIRED, bacLevel(1.49))
         assertEquals(BacLevel.HIGH, bacLevel(1.5))
+    }
+
+    @Test
+    fun `do not drive starts at the Polish limit`() {
+        // Regresja: „Nie prowadź” pojawiało się dopiero od 0,5‰, a limit to 0,2‰.
+        assertEquals("Nie prowadź", bacLevel(0.2).label)
+        assertEquals("Nie prowadź", bacLevel(0.35).label)
+    }
+
+    @Test
+    fun `any alcohol comes with a warning against driving`() {
+        val warnings = listOf("nie prowadź", "za kółko", "kluczyki")
+        val voices = listOf(ClassicVoice, GrazynaVoice(Vulgarity.MAX) { 0L }, GrazynaVoice(Vulgarity.SHARP) { 0L })
+        voices.forEach { voice ->
+            (BacLevel.entries - BacLevel.SOBER).forEach { level ->
+                val text = voice.bacLabel(level).toList().joinToString(" ").lowercase()
+                assertTrue("$level: $text", warnings.any { it in text })
+            }
+        }
     }
 
     @Test

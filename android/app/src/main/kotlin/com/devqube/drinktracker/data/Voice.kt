@@ -193,7 +193,7 @@ class GrazynaVoice(
             BacLevel.SOBER -> "Trzeźwy" to "Na razie. Zobaczymy, ile wytrzymasz, ${nick()}."
             BacLevel.LIGHT -> "Już ci się oczka świecą" to "Ani mi się waż siadać za kółko, ${nick()}."
             BacLevel.IMPAIRED -> hard("Najebany", "Wstawiony") to "Kluczyki oddajesz mnie. Natychmiast, ${curse()}."
-            BacLevel.HIGH -> "Zalany w trupa" to "Wstyd przed sąsiadami, ${curse()}."
+            BacLevel.HIGH -> "Zalany w trupa" to "Kluczyki schowałam. Wstyd przed sąsiadami, ${curse()}."
         }
     }
 

@@ -37,6 +37,10 @@ fun toUnits(volumeMl: Double, abv: Double, gramsPerUnit: Int = GRAMS_PER_UNIT_DE
 /** Gramy czystego etanolu z objętości i mocy. */
 fun toGrams(volumeMl: Double, abv: Double): Double = volumeMl * (abv / 100.0) * ETHANOL_DENSITY
 
+/** Moc wpisana ręcznie: „4,5” i „4.5” znaczą to samo. Null, gdy to nie jest liczba od 0 do 100. */
+fun parseAbv(text: String): Double? =
+    text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it in 0.0..100.0 }
+
 /** Formatowanie z jednym miejscem po przecinku i polskim separatorem. */
 fun fmt(n: Double): String = String.format(Locale.US, "%.1f", n).replace(".", ",")
 

@@ -38,7 +38,7 @@ The widget in three sizes – scalable down to 2×1 while keeping all the key in
 
 - **Drink logging** – ready-made types (beer, wine, vodka, whisky, gin, cocktail, prosecco), custom types, volume/strength sliders, an SU converter and an entry history; entries can also be logged backdated.
 - **Limits and statuses** – weekly limit, maximum days with alcohol, a warning threshold, and the statuses `W normie / Uwaga / Przekroczono` (in range / careful / exceeded).
-- **Blood alcohol content (BAC)** – an estimate of per-mille values with the Widmark formula from body weight and sex, with the time to sobriety.
+- **Blood alcohol content (BAC)** – an estimate of per-mille values with the Widmark formula from body weight and sex, with the time to sobriety. The "don't drive" warning starts at 0.2‰, the Polish limit; the app also advises against driving below it, because the number is only an estimate.
 - **Notifications** – when approaching the limit, after exceeding it, and a weekly summary (WorkManager); notifications that turn the remaining limit into concrete beers.
 - **Home-screen widget** (Glance) – scalable, reads the same data.
 - **Fancy touches** – a golden "shimmer" on the main number, rotating witty lines, a sober-days counter with badges, and notifications with character.

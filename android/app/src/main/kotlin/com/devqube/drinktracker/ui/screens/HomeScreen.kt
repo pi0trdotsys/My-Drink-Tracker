@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.devqube.drinktracker.data.AppSettings
 import com.devqube.drinktracker.data.BacEstimate
+import com.devqube.drinktracker.data.BacLevel
 import com.devqube.drinktracker.data.DrinkEntry
 import com.devqube.drinktracker.data.Fancy
 import com.devqube.drinktracker.data.Status
@@ -101,10 +102,10 @@ fun HomeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 private fun BacCard(bac: BacEstimate, settings: AppSettings) {
     val colors = LocalDrinkColors.current
     val (bacLabel, bacNote) = LocalVoice.current.bacLabel(bac.level)
-    val accent = when {
-        bac.perMille <= 0.05 -> colors.ok
-        bac.perMille < 0.5 -> colors.warn
-        else -> colors.over
+    val accent = when (bac.level) {
+        BacLevel.SOBER -> colors.ok
+        BacLevel.LIGHT -> colors.warn
+        BacLevel.IMPAIRED, BacLevel.HIGH -> colors.over
     }
     Card {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -114,7 +115,8 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
-                fmt(bac.perMille),
+                // „0,0” obok ostrzeżenia wyglądałoby jak zgoda na jazdę.
+                if (bac.level != BacLevel.SOBER && bac.perMille < 0.1) "<0,1" else fmt(bac.perMille),
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Black,
                 color = accent,
@@ -126,7 +128,7 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
                 Text(bacNote, style = MaterialTheme.typography.bodyMedium, color = colors.muted)
             }
         }
-        if (bac.perMille > 0.05) {
+        if (bac.level != BacLevel.SOBER) {
             Spacer(Modifier.height(6.dp))
             Text(
                 "Trzeźwość ok. za ${fmt(bac.hoursToSober)} h (wzór Widmarka, wartość orientacyjna).",

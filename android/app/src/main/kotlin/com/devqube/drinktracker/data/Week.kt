@@ -4,6 +4,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -88,6 +89,10 @@ fun formatWhenLabel(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String
         "${dt.dayOfMonth} $m, $time"
     }
 }
+
+/** Dzień kalendarzowy chwili [millis] zapisany tak, jak robi to DatePicker: jako północ UTC. */
+fun pickerDateMillis(millis: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
+    Instant.ofEpochMilli(millis).atZone(zone).toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
 /** Łączy datę (UTC z DatePickera) z godziną/minutą w strefie lokalnej → epoch millis. */
 fun combineDateTime(dateUtcMillis: Long, hour: Int, minute: Int, zone: ZoneId = ZoneId.systemDefault()): Long {

@@ -10,6 +10,9 @@ enum class Sex(val label: String, val r: Double) {
 /** Tempo eliminacji alkoholu z krwi (‰ na godzinę). */
 const val ELIMINATION_PER_HOUR = 0.15
 
+/** Od tego stężenia (‰) pokazujemy „Nie prowadź”: to polski limit dla kierowców. */
+const val DRIVING_LIMIT = 0.2
+
 data class BacEstimate(
     /** Szacowane stężenie we krwi w promilach (‰). */
     val perMille: Double,
@@ -20,16 +23,17 @@ data class BacEstimate(
 
 enum class BacLevel(val label: String, val note: String) {
     SOBER("Trzeźwy", "Brak alkoholu we krwi"),
-    LIGHT("Lekki rausz", "Możliwe pogorszenie refleksu"),
-    IMPAIRED("Nie prowadź", "Wyraźny wpływ na organizm"),
-    HIGH("Bardzo dużo", "Zadbaj o bezpieczeństwo"),
+    // Poniżej limitu też odradzamy jazdę: wynik to szacunek, a alkohol działa od pierwszego kieliszka.
+    LIGHT("Alkohol we krwi", "Nie prowadź, dopóki nie spadnie do zera"),
+    IMPAIRED("Nie prowadź", "Alkohol spowalnia refleks i osłabia ocenę sytuacji"),
+    HIGH("Bardzo dużo", "Nie prowadź i zadbaj o bezpieczeństwo"),
 }
 
 private const val MILLIS_PER_HOUR = 3_600_000.0
 
 fun bacLevel(perMille: Double): BacLevel = when {
-    perMille <= 0.05 -> BacLevel.SOBER
-    perMille < 0.5 -> BacLevel.LIGHT
+    perMille <= 0.0 -> BacLevel.SOBER
+    perMille < DRIVING_LIMIT -> BacLevel.LIGHT
     perMille < 1.5 -> BacLevel.IMPAIRED
     else -> BacLevel.HIGH
 }
