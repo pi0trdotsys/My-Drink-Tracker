@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -107,9 +108,12 @@ class AlcoholGlanceWidget : GlanceAppWidget() {
             // tylko raz, więc przy żywej sesji widget pokazywał nieaktualne dane (np. stary motyw).
             val settings by store.settings.collectAsState(initial = initialSettings)
             val entries by store.entries.collectAsState(initial = initialEntries)
-            AppLanguage.polish.collectAsState() // zmiana języka też przerysowuje widget
-            val (state, palette) = buildWidgetState(settings, entries)
-            GlanceTheme { WidgetBody(state, palette) }
+            // Wartość trzeba odczytać (tu jako klucz): bez tego zmiana języka nie przerysowywała widgetu.
+            val polish by AppLanguage.polish.collectAsState()
+            key(polish) {
+                val (state, palette) = buildWidgetState(settings, entries)
+                GlanceTheme { WidgetBody(state, palette) }
+            }
         }
     }
 }

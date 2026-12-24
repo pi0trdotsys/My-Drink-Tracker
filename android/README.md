@@ -2,7 +2,7 @@
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-This folder contains the app. What it is for, how to install it and what it connects to is described in the [main README](../README.md). Below are all the features and a map of the code. The interface is in Polish, so names from the app come with a translation.
+This folder contains the app. What it is for, how to install it and what it connects to is described in the [main README](../README.md). Below are all the features and a map of the code. The interface is in English and Polish.
 
 ## Logging
 
