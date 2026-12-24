@@ -23,17 +23,17 @@ On the phone the app is called **Drink Tracker**. It is in English and Polish.
 
 | Week | Log a drink | Settings |
 |---|---|---|
-| <img src="android/docs/en/home.svg" width="240" alt="Week screen: 9.8 of 14 standard drinks, a weekday chart, the estimated blood alcohol level and a counter of sober days"> | <img src="android/docs/en/log.svg" width="240" alt="Log screen: seven kinds of drinks, sliders for volume and strength, the time of the entry and the result in standard drinks"> | <img src="android/docs/en/settings.svg" width="240" alt="Settings screen: sliders for the limits, a notification switch, body weight and sex for the blood alcohol estimate"> |
+| <img src="docs/screenshots/en/week.png" width="240" alt="Week screen: 6.6 of 14 standard drinks, a weekday chart, the estimated blood alcohol level with a warning not to drive, and a counter of sober days"> | <img src="docs/screenshots/en/log.png" width="240" alt="Log screen: kinds of drinks to pick from, sliders for volume and strength, the time of the entry"> | <img src="docs/screenshots/en/settings.png" width="240" alt="Settings screen: sliders for the limits and switches for notifications"> |
 
-The widget in three sizes:
+The widget in three sizes, 2×1, 2×2 and 4×2:
 
-![Widget in sizes 4×2, 2×2 and 2×1: the number of standard drinks, the weekday chart, days with alcohol and the status](android/docs/en/widget-sizes.svg)
+<img src="docs/screenshots/en/widget-2x1.png" width="180" alt="The narrow widget: 6.6 of 14 standard drinks and the status"> <img src="docs/screenshots/en/widget-2x2.png" width="180" alt="The square widget with a weekday chart and a button for adding an entry"> <img src="docs/screenshots/en/widget-4x2.png" width="360" alt="The wide widget with a chart, the status and a button for adding an entry">
 
-Notifications that help you plan the week:
+A notification that helps you plan the week:
 
-![Three notifications: how many beers are left, close to the limit, stop for this week](android/docs/en/notifications.svg)
+<img src="docs/screenshots/en/notification.png" width="480" alt="Notification “Plan for the week”: how many beers are left and on how many days">
 
-*These are drawings with sample data, not photos of a phone. The app has more than they show: Settings also contain sounds, themes, Kropi and updates, and the bigger widgets have a button for adding an entry.*
+The entries are made up.
 
 ## Features
 
@@ -110,6 +110,7 @@ The blood alcohol level is only an estimate, not a measurement. Don't use it to 
 |---|---|
 | [`android/`](android/README.md) | the app, with a description of all features and of the code |
 | `src/` | web mockups: the widget in three sizes and two app screens, with sample data |
+| `docs/screenshots/` | the pictures shown above, in English (`en`) and in Polish (`pl`) |
 | [`CHANGELOG.md`](CHANGELOG.md) | changes in every version, in Polish and since 1.5.0 also in English; the app shows the same text before and after an update |
 
 Tests of the app:

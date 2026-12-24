@@ -23,17 +23,17 @@ W telefonie aplikacja nazywa się **Drink Tracker** i jest po polsku i po angiel
 
 | Tydzień | Zaloguj | Ustawienia |
 |---|---|---|
-| <img src="android/docs/home.svg" width="240" alt="Ekran Tydzień: 9,8 z 14 jednostek, wykres dni tygodnia, szacowany poziom alkoholu we krwi i licznik trzeźwych dni"> | <img src="android/docs/log.svg" width="240" alt="Ekran Zaloguj: siedem rodzajów trunków, suwaki objętości i mocy, czas wpisu i wynik w jednostkach"> | <img src="android/docs/settings.svg" width="240" alt="Ekran Ustawienia: suwaki limitów, przełącznik powiadomień, masa ciała i płeć do szacowania promili"> |
+| <img src="docs/screenshots/pl/week.png" width="240" alt="Ekran Tydzień: 6,6 z 14 jednostek, wykres dni tygodnia, szacowany poziom alkoholu we krwi z ostrzeżeniem, żeby nie prowadzić, i licznik trzeźwych dni"> | <img src="docs/screenshots/pl/log.png" width="240" alt="Ekran Zaloguj: trunki do wyboru, suwaki objętości i mocy, czas wpisu"> | <img src="docs/screenshots/pl/settings.png" width="240" alt="Ekran Ustawienia: suwaki limitów i przełączniki powiadomień"> |
 
-Widget w trzech rozmiarach:
+Widget w trzech rozmiarach, 2×1, 2×2 i 4×2:
 
-![Widget w rozmiarach 4×2, 2×2 i 2×1: liczba jednostek, wykres dni, dni z alkoholem i status](android/docs/widget-sizes.svg)
+<img src="docs/screenshots/pl/widget-2x1.png" width="180" alt="Wąski widget: 6,6 z 14 jednostek i status"> <img src="docs/screenshots/pl/widget-2x2.png" width="180" alt="Kwadratowy widget z wykresem dni i przyciskiem dodawania wpisu"> <img src="docs/screenshots/pl/widget-4x2.png" width="360" alt="Szeroki widget z wykresem, statusem i przyciskiem dodawania wpisu">
 
-Powiadomienia, które pomagają zaplanować tydzień:
+Powiadomienie, które pomaga zaplanować tydzień:
 
-![Trzy powiadomienia: ile piw zostało, blisko limitu, stop na ten tydzień](android/docs/notifications.svg)
+<img src="docs/screenshots/pl/notification.png" width="480" alt="Powiadomienie „Plan tygodnia”: ile piw zostało i na ile dni">
 
-*To rysunki z przykładowymi danymi, a nie zdjęcia ekranu telefonu. Aplikacja ma więcej, niż na nich widać: w Ustawieniach są też dźwięki, motywy, Kropi i aktualizacje, a większe widgety mają przycisk dodawania wpisu.*
+Wpisy są zmyślone.
 
 ## Funkcje
 
@@ -110,6 +110,7 @@ Poziom alkoholu we krwi to tylko szacunek, a nie pomiar. Nie decyduj na jego pod
 |---|---|
 | [`android/`](android/README.pl.md) | aplikacja, z opisem wszystkich funkcji i kodu |
 | `src/` | makiety webowe: widget w trzech rozmiarach i dwa ekrany aplikacji, z przykładowymi danymi |
+| `docs/screenshots/` | obrazy pokazane wyżej, po angielsku (`en`) i po polsku (`pl`) |
 | [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
 Testy aplikacji:
