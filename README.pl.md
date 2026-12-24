@@ -1,111 +1,142 @@
+<div align="center">
+
 # My Drink Tracker
 
-**Alcohol intake (standard drinks) tracker with a weekly widget · Tracker spożycia alkoholu (SU) z tygodniowym widżetem**
+**Aplikacja na Androida, która sumuje trunki z całego tygodnia i ostrzega, zanim przekroczysz własny limit.**
 
 [🇬🇧 English](README.md) · 🇵🇱 Polski
 
 [![CI](https://github.com/pi0trdotsys/My-Drink-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/My-Drink-Tracker/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/pi0trdotsys/My-Drink-Tracker)](LICENSE)
-[![Najnowsze wydanie](https://img.shields.io/github/v/release/pi0trdotsys/My-Drink-Tracker)](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest)
-![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)
+[![Wydanie](https://img.shields.io/github/v/release/pi0trdotsys/My-Drink-Tracker)](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+[![Licencja](https://img.shields.io/github/license/pi0trdotsys/My-Drink-Tracker)](LICENSE)
 
-Śledzenie spożycia alkoholu w bieżącym tygodniu: logowanie trunków przeliczanych na
-jednostki standardowe (SU), wykres dni tygodnia, limity i ostrzeżenia oraz skalowalny
-widget (2×1 / 2×2 / 4×2) z najważniejszymi informacjami zawsze widocznymi.
+[**Pobierz**](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest) · [Lista zmian](CHANGELOG.md) · [Wszystkie funkcje](android/README.pl.md) · [Zgłoś problem](https://github.com/pi0trdotsys/My-Drink-Tracker/issues)
 
-Repozytorium zawiera dwa warianty:
+</div>
 
-- **Makiety webowe (TypeScript)** – `src/`, zbudowane w [Lovable](https://lovable.dev)
-  (React + TanStack + Tailwind). Wizualizacja widgetu w trzech rozmiarach i ekranów aplikacji.
-- **Natywna aplikacja Android (Kotlin)** – `android/`, pełne, działające odwzorowanie makiet
-  w Jetpack Compose.
+Wpisujesz, co było wypite, a aplikacja przelicza to na jednostki standardowe (SU), więc piwo, wino i wódkę można do siebie dodać. Wykres dni tygodnia i widget na ekranie głównym pokazują, ile zostało z limitu, który ustawiasz samodzielnie. Aplikacja szacuje też poziom alkoholu we krwi i odradza jazdę.
 
-## Podgląd
+W telefonie aplikacja nazywa się **Drink Tracker** i jest po polsku.
 
-Widget w trzech rozmiarach – skalowalny do 2×1 z zachowaniem wszystkich kluczowych informacji:
+## Zrzuty ekranu
 
-![Widget spożycia alkoholu w rozmiarach 4x2, 2x2 i 2x1](android/docs/widget-sizes.svg)
+| Tydzień | Zaloguj | Ustawienia |
+|---|---|---|
+| <img src="android/docs/home.svg" width="240" alt="Ekran Tydzień: 9,8 z 14 jednostek, wykres dni tygodnia, szacowany poziom alkoholu we krwi i licznik trzeźwych dni"> | <img src="android/docs/log.svg" width="240" alt="Ekran Zaloguj: siedem rodzajów trunków, suwaki objętości i mocy, czas wpisu i wynik w jednostkach"> | <img src="android/docs/settings.svg" width="240" alt="Ekran Ustawienia: suwaki limitów, przełącznik powiadomień, masa ciała i płeć do szacowania promili"> |
 
-<table>
-  <tr>
-    <td align="center"><img src="android/docs/home.svg" width="240" alt="Ekran Tydzień"><br><sub><b>Tydzień</b> · widget + BAC</sub></td>
-    <td align="center"><img src="android/docs/log.svg" width="240" alt="Ekran Zaloguj"><br><sub><b>Zaloguj</b> · także wstecz</sub></td>
-    <td align="center"><img src="android/docs/settings.svg" width="240" alt="Ekran Ustawienia"><br><sub><b>Ustawienia</b> · kalkulator BAC</sub></td>
-  </tr>
-</table>
+Widget w trzech rozmiarach:
 
-Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
+![Widget w rozmiarach 4×2, 2×2 i 2×1: liczba jednostek, wykres dni, dni z alkoholem i status](android/docs/widget-sizes.svg)
 
-![Powiadomienia z planowaniem tygodnia](android/docs/notifications.svg)
+Powiadomienia, które pomagają zaplanować tydzień:
+
+![Trzy powiadomienia: ile piw zostało, blisko limitu, stop na ten tydzień](android/docs/notifications.svg)
+
+*To rysunki z przykładowymi danymi, a nie zdjęcia ekranu telefonu. Aplikacja ma więcej, niż na nich widać: w Ustawieniach są też dźwięki, motywy, Kropi i aktualizacje, a większe widgety mają przycisk dodawania wpisu.*
 
 ## Funkcje
 
-- **Logowanie trunków** – gotowe typy (piwo, wino, wódka, whisky, gin, drink, prosecco),
-  własne typy, suwaki objętości/mocy, przelicznik SU, historia wpisów; wpisy można też dodawać wstecz.
-- **Limity i statusy** – limit tygodniowy, maks. dni z alkoholem, próg ostrzeżenia,
-  statusy `W normie / Uwaga / Przekroczono`.
-- **Poziom alkoholu we krwi (BAC)** – szacowanie promili wzorem Widmarka na podstawie
-  masy ciała i płci, wraz z czasem do trzeźwości. Ostrzeżenie „Nie prowadź" pojawia się od 0,2‰,
-  czyli od polskiego limitu; poniżej aplikacja też odradza jazdę, bo wynik to tylko szacunek.
-- **Powiadomienia** – przy zbliżaniu do limitu, po jego przekroczeniu oraz cotygodniowe
-  podsumowanie (WorkManager); powiadomienia przeliczające pozostały limit na konkretne piwa.
-- **Widget na ekran główny** (Glance) – skalowalny, czyta te same dane.
-- **Fancy smaczek** – złoty „shimmer" na głównej liczbie, rotujące dowcipne hasła, licznik
-  trzeźwych dni z odznakami oraz powiadomienia z charakterem.
-- **Integracja z Kropi** – każdy zalogowany trunek trafia też do aplikacji nawodnienia Kropi
-  jako alkohol (szczegóły w [`android/README.md`](android/README.md)).
-- **Aktualizacje z poziomu aplikacji** – aplikacja sama proponuje nową wersję, wypisuje wszystkie
-  zmiany od zainstalowanej (także z pominiętych wydań), pobiera ją, sprawdza (SHA-256, pakiet,
-  wersja, podpis) i instaluje. „Co nowego" i cała historia zostają w aplikacji. Lista zmian jest
-  w [`CHANGELOG.md`](CHANGELOG.md).
-- Eksperymentalny motyw „Grażyna" (18+) z wulgarnym humorem (opcjonalny, po potwierdzeniu).
-
-Pełna lista funkcji jest w [`android/README.md`](android/README.md).
-
-## Technologie
-
-- **Android (`android/`):** Kotlin, Jetpack Compose (Material 3), Glance (widget), DataStore, WorkManager. minSdk 26, targetSdk 36.
-- **Makiety webowe (`src/`):** TypeScript, React, TanStack, Tailwind, zbudowane w Lovable.
-- **CI:** GitHub Actions.
+- **Szybkie wpisywanie:** siedem gotowych trunków (piwo, wino, wódka, whisky, gin z tonikiem, drink, prosecco), własne typy oraz suwaki objętości i mocy. Wpis można też dodać wstecz.
+- **Własne limity:** jednostki na tydzień, dni z alkoholem i próg ostrzeżenia. Status mówi `W normie`, `Uwaga` albo `Przekroczono`.
+- **Szacowany poziom alkoholu we krwi:** liczony z masy ciała i płci, razem z czasem do trzeźwości.
+- **Widget na ekran główny:** od 2×1 do 4×2, zawsze z liczbą, dniami i statusem. Odświeża się po każdym wpisie.
+- **Powiadomienia, które planują tydzień:** po każdym wpisie aplikacja brzęka kieliszkami i podaje, ile piw zostało. Ostrzega blisko limitu i po jego przekroczeniu, a w niedzielę wieczorem wysyła podsumowanie.
+- **Przypomnienia w ciągu dnia:** opcjonalne, w południe, około 17:00 i wieczorem, tylko gdy jest powód, na przykład alkohol jeszcze we krwi albo przekroczony limit.
+- **Trzeźwe dni:** licznik z odznakami i krótkie hasła, które zależą od statusu.
+- **Kropi:** każdy wpisany trunek trafia też do [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy), aplikacji do picia wody, więc nie wpisujesz go dwa razy.
+- **Aktualizacje z wnętrza aplikacji:** najpierw widzisz wszystkie zmiany, potem aplikacja pobiera, sprawdza i instaluje nową wersję.
+- **Motyw Grażyna (18+):** opcjonalny, włącza się dopiero po potwierdzeniu. Wkurzona żona z patelnią bardzo wulgarnie gdera, żeby pić mniej.
 
 ## Jak zacząć
 
-Pobierz gotowy plik APK z sekcji [Releases](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest)
-albo zbuduj aplikację Android samodzielnie:
+### Instalacja
 
-```sh
-cd android
-./gradlew :app:assembleDebug
-# APK: android/app/build/outputs/apk/debug/app-debug.apk
-```
+1. Na telefonie z Androidem 8 lub nowszym pobierz `DrinkTracker-<wersja>.apk` z [najnowszego wydania](https://github.com/pi0trdotsys/My-Drink-Tracker/releases/latest).
+2. Otwórz plik. Android zapyta, czy przeglądarka może instalować aplikacje; zezwól i potwierdź.
+3. W **Ustawieniach** podaj swoje limity, masę ciała i płeć. Od dwóch ostatnich zależy szacowany poziom alkoholu.
+4. Żeby dodać widget, przytrzymaj puste miejsce na ekranie głównym, otwórz listę widgetów i wybierz **Spożycie alkoholu**.
 
-Szczegóły w [`android/README.md`](android/README.md).
+### Aktualizacja
 
-Do uruchomienia makiet webowych potrzebujesz Node.js i npm - [instalacja przez nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
+Aplikacja szuka nowej wersji po otwarciu i w tle, najwyżej co 6 godzin, i wysyła jedno ciche powiadomienie na wersję. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Drink Tracker może instalować aplikacje. Dane zostają, a po aktualizacji aplikacja raz pokazuje, co nowego.
+
+Możesz też sprawdzić to samodzielnie w **Ustawienia → Aktualizacje**, gdzie zostaje historia zmian.
+
+Wersje starsze niż 1.3.0 nie umieją się aktualizować. Zainstaluj raz nowy plik APK na starą aplikację; wpisy i ustawienia zostają.
+
+### Budowanie ze źródeł
+
+Potrzebujesz JDK 21 i Android SDK (API 36).
 
 ```sh
 git clone https://github.com/pi0trdotsys/My-Drink-Tracker.git
-cd My-Drink-Tracker
+cd My-Drink-Tracker/android
+./gradlew :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Możesz też otworzyć folder `android/` w Android Studio i uruchomić konfigurację `app`. Własna kompilacja ma inny podpis niż wydana, więc najpierw odinstaluj wydaną aplikację. To usuwa jej dane.
+
+## Jak liczone są wyniki
+
+- **Jednostki standardowe:** `SU = objętość w ml × moc w % / 100 × 0,789 / gramy na jednostkę`. Jedna jednostka to 10 g czystego alkoholu, a ustawić można od 8 do 14 g. Zmiana przelicza całą historię.
+- **Tydzień:** od poniedziałku do niedzieli. Na początku limit to 14 SU i 4 dni z alkoholem.
+- **Uwaga:** od 80% tygodniowego limitu (można ustawić od 50 do 100%) albo gdy wykorzystany jest ostatni dozwolony dzień.
+- **Przekroczono:** więcej jednostek albo więcej dni, niż wynosi limit.
+- **Alkohol we krwi:** wzór Widmarka, `‰ = gramy alkoholu / (masa w kg × r) − 0,15 × godziny`, gdzie `r` to 0,68 dla mężczyzn i 0,55 dla kobiet. Trunki sprzed północy też się liczą.
+- **Nie prowadź:** to ostrzeżenie pojawia się od 0,2‰, czyli od polskiego limitu. Przy każdej wartości powyżej zera aplikacja odradza jazdę.
+
+Poziom alkoholu we krwi to tylko szacunek, a nie pomiar. Nie decyduj na jego podstawie, czy możesz prowadzić.
+
+## Prywatność
+
+- Wpisy, limity, masa ciała i płeć są zapisane w telefonie. Nie ma konta ani analityki.
+- Aplikacja łączy się tylko z GitHubem: pyta o listę wydań tego projektu i pobiera aktualizację, gdy dotkniesz przycisku. Nie wysyła niczego o Tobie ani o wpisach; GitHub widzi adres IP, jak każda strona.
+- Jeśli na telefonie jest [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy), dostaje objętość, czas i nazwę każdego wpisanego trunku. Obie aplikacje działają na tym samym telefonie. Wyłączysz to w **Ustawienia → Wpisy**.
+- Jeśli w telefonie włączona jest kopia zapasowa Androida, może objąć dane aplikacji.
+
+## Technologie
+
+- **Aplikacja na Androida:** Kotlin, Jetpack Compose (Material 3), Glance do widgetu, DataStore, WorkManager
+- **Wersje Androida:** od 8.0 (`minSdk 26`), budowana dla Androida 16 (`targetSdk 36`)
+- **Makiety webowe:** TypeScript, React, TanStack Start, Tailwind CSS, zrobione w [Lovable](https://lovable.dev)
+- **GitHub Actions:** testy, budowanie, kontrole bezpieczeństwa i wydania
+
+## Dla deweloperów
+
+| Ścieżka | Co jest w środku |
+|---|---|
+| [`android/`](android/README.pl.md) | aplikacja, z opisem wszystkich funkcji i kodu |
+| `src/` | makiety webowe: widget w trzech rozmiarach i dwa ekrany aplikacji, z przykładowymi danymi |
+| [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
+
+Testy aplikacji:
+
+```sh
+cd android
+./gradlew testDebugUnitTest
+```
+
+Żeby wydać wersję, podnieś `versionName` i `versionCode` w `android/app/build.gradle.kts`, opisz zmiany w `CHANGELOG.md`, scal i uruchom workflow **Release** w GitHub Actions.
+
+Makiety powstały pierwsze i na ich podstawie zbudowano aplikację. Potrzebują [Node.js](https://github.com/nvm-sh/nvm#installing-and-updating) i otwierają się pod adresem `http://localhost:8080`:
+
+```sh
 npm i
 npm run dev
 ```
 
+Można je też edytować w [Lovable](https://lovable.dev/projects/4d99f760-d174-4881-8dd7-f35e587999b1). Zmiany zrobione tam trafiają do tego repozytorium, a każdy push na `main` wraca do Lovable, więc nie przepisuj historii tej gałęzi.
+
 ## Status projektu
 
-Aktywny.
+Aktywny. Znane ograniczenia:
+
+- Interfejs jest tylko po polsku.
+- Wpisy wsteczne trafiają do Kropi tylko, gdy ma ona wersję 1.14 lub nowszą.
+- Makiety w `src/` niczego nie zapisują.
 
 ## Licencja
 
-MIT - zobacz [LICENSE](LICENSE).
-
-## Makiety webowe (`src/`)
-
-Projekt zbudowany w [Lovable](https://lovable.dev).
-
-### Build with Lovable
-
-Rozwijaj projekt dalej w [edytorze Lovable](https://lovable.dev/projects/4d99f760-d174-4881-8dd7-f35e587999b1).
-
-- **Szybciej**: opisz, co chcesz zbudować, a Lovable zajmie się kodem.
-- **Synchronizacja**: każda zmiana w Lovable jest commitowana prosto do tego repozytorium.
-- **Pełna własność**: ten kod jest Twój. Wypchnij zmiany na `main` na GitHubie, a wrócą do Lovable.
+MIT, zobacz [LICENSE](LICENSE).
