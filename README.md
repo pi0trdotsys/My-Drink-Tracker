@@ -86,7 +86,7 @@ You can also open the `android/` folder in Android Studio and run the `app` conf
 - **Careful:** from 80% of the weekly limit (you can set 50 to 100%), or when the last allowed day is used.
 - **Exceeded:** more units or more days than the limit.
 - **Blood alcohol:** the Widmark formula, `‰ = grams of alcohol / (weight in kg × r) − 0.15 × hours`, where `r` is 0.68 for men and 0.55 for women. Drinks from before midnight count too.
-- **Don't drive:** the warning `Nie prowadź` starts at 0.2‰, the Polish limit. The app advises against driving at any value above zero.
+- **Don't drive:** the warning `Don't drive` starts at 0.2‰, the Polish limit. The app advises against driving at any value above zero.
 
 The blood alcohol level is only an estimate, not a measurement. Don't use it to decide whether you can drive.
 

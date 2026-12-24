@@ -17,8 +17,8 @@ This folder contains the app. What it is for, how to install it and what it conn
 
 | Notification | When |
 |---|---|
-| Plan for the week, for example `Zostało Ci maksymalnie 2 piwa` (you have 2 beers left at most) | after every entry |
-| `Blisko limitu` (close to the limit) and `Stop na ten tydzień` (stop for this week) | after an entry that makes the status worse; it pops up over other apps |
+| Plan for the week, for example `You have at most 2 beers left` | after every entry |
+| `Close to the limit` and `Stop for this week` | after an entry that makes the status worse; it pops up over other apps |
 | Weekly summary | on Sunday around 20:00 |
 | Reminder during the day | at noon, around 17:00 and in the evening, at most once each |
 | New version of the app | once per version, without a sound |
@@ -46,8 +46,8 @@ An experimental joke: an angry wife who swears, nags and threatens with a frying
 - Leopard print with lipstick pink in the app and on the widget.
 - Her own texts in the app, in notifications and on the widget, with 25 nicknames, and different ones in the morning, after 16:00 and in the evening.
 - Sounds of a frying pan and a slipper.
-- On the widget: a tool (slipper, frying pan or rolling pin), a bar showing how angry she is instead of the limit bar, a speech bubble and the `+ Przyznaję się` (I confess) button.
-- Two levels: `Bez hamulców` (no brakes, the default) and `Ostry` (harsh, without the strongest words).
+- On the widget: a tool (slipper, frying pan or rolling pin), a bar showing how angry she is instead of the limit bar, a speech bubble and the `+ I confess` button.
+- Two levels: `No brakes` (the default) and `Sharp` (without the strongest words).
 
 ## Small touches
 
