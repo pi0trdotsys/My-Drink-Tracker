@@ -17,6 +17,7 @@ import com.devqube.drinktracker.MainActivity
 import com.devqube.drinktracker.R
 import com.devqube.drinktracker.data.AppTheme
 import com.devqube.drinktracker.data.Status
+import com.devqube.drinktracker.data.tr
 
 object Notifier {
 
@@ -38,16 +39,16 @@ object Notifier {
 
     private fun channel(theme: AppTheme, kind: Kind): Channel = when (theme) {
         AppTheme.CLASSIC -> when (kind) {
-            Kind.LIMITS -> Channel("limits_v2", "Ostrzeżenia o limicie", "Gdy zbliżasz się do limitu lub go przekraczasz.", NotificationManager.IMPORTANCE_HIGH, R.raw.clink_cheers, vibrate = true)
-            Kind.PLAN -> Channel("plan_v2", "Plan tygodnia", "Ile jeszcze możesz wypić w tym tygodniu.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
-            Kind.WEEKLY -> Channel("weekly_v2", "Podsumowanie tygodnia", "Cotygodniowe podsumowanie spożycia alkoholu.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
-            Kind.DAILY -> Channel("daily_v1", "Przypomnienia w ciągu dnia", "Sensowne przypomnienia: południe, popołudnie, wieczór.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
+            Kind.LIMITS -> Channel("limits_v2", tr("Ostrzeżenia o limicie", "Limit warnings"), tr("Gdy zbliżasz się do limitu lub go przekraczasz.", "When you get close to the limit or go over it."), NotificationManager.IMPORTANCE_HIGH, R.raw.clink_cheers, vibrate = true)
+            Kind.PLAN -> Channel("plan_v2", tr("Plan tygodnia", "Plan for the week"), tr("Ile jeszcze możesz wypić w tym tygodniu.", "How much you can still drink this week."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
+            Kind.WEEKLY -> Channel("weekly_v2", tr("Podsumowanie tygodnia", "Weekly summary"), tr("Cotygodniowe podsumowanie spożycia alkoholu.", "A weekly summary of your alcohol intake."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
+            Kind.DAILY -> Channel("daily_v1", tr("Przypomnienia w ciągu dnia", "Reminders during the day"), tr("Sensowne przypomnienia: południe, popołudnie, wieczór.", "Only when there is a reason: noon, afternoon, evening."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.clink_cheers)
         }
         AppTheme.GRAZYNA -> when (kind) {
-            Kind.LIMITS -> Channel("grazyna_limits_v1", "Grażyna: awantura o limit", "Patelnia, gdy zbliżasz się do limitu lub go przekraczasz.", NotificationManager.IMPORTANCE_HIGH, R.raw.patelnia, vibrate = true)
-            Kind.PLAN -> Channel("grazyna_plan_v1", "Grażyna: ile jeszcze wolno", "Kapciem po głowie: ile zostało do limitu.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.kapec)
-            Kind.WEEKLY -> Channel("grazyna_weekly_v1", "Grażyna: rachunek tygodnia", "Cotygodniowe rozliczenie z patelnią w tle.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.patelnia)
-            Kind.DAILY -> Channel("grazyna_daily_v1", "Grażyna: gderanie w ciągu dnia", "„Dzisiaj nie waż się pić!” i inne dobre rady.", NotificationManager.IMPORTANCE_DEFAULT, R.raw.kapec)
+            Kind.LIMITS -> Channel("grazyna_limits_v1", tr("Grażyna: awantura o limit", "Grażyna: a row about the limit"), tr("Patelnia, gdy zbliżasz się do limitu lub go przekraczasz.", "The frying pan when you get close to the limit or go over it."), NotificationManager.IMPORTANCE_HIGH, R.raw.patelnia, vibrate = true)
+            Kind.PLAN -> Channel("grazyna_plan_v1", tr("Grażyna: ile jeszcze wolno", "Grażyna: how much is left"), tr("Kapciem po głowie: ile zostało do limitu.", "A slipper to the head: what is left before the limit."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.kapec)
+            Kind.WEEKLY -> Channel("grazyna_weekly_v1", tr("Grażyna: rachunek tygodnia", "Grażyna: the weekly reckoning"), tr("Cotygodniowe rozliczenie z patelnią w tle.", "A weekly reckoning with a frying pan in the background."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.patelnia)
+            Kind.DAILY -> Channel("grazyna_daily_v1", tr("Grażyna: gderanie w ciągu dnia", "Grażyna: nagging during the day"), tr("„Dzisiaj nie waż się pić!” i inne dobre rady.", "“Don't you dare drink today!” and other good advice."), NotificationManager.IMPORTANCE_DEFAULT, R.raw.kapec)
         }
     }
 

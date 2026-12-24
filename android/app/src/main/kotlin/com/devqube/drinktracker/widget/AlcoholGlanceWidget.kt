@@ -42,6 +42,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.devqube.drinktracker.MainActivity
 import com.devqube.drinktracker.R
+import com.devqube.drinktracker.data.AppLanguage
 import com.devqube.drinktracker.data.AppSettings
 import com.devqube.drinktracker.data.DrinkEntry
 import com.devqube.drinktracker.data.Fancy
@@ -55,6 +56,7 @@ import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.momentOf
 import com.devqube.drinktracker.data.statusDetails
 import com.devqube.drinktracker.data.toUnits
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.data.unitsOn
 import com.devqube.drinktracker.data.voiceFor
 import com.devqube.drinktracker.ui.components.toolDrawable
@@ -105,6 +107,7 @@ class AlcoholGlanceWidget : GlanceAppWidget() {
             // tylko raz, więc przy żywej sesji widget pokazywał nieaktualne dane (np. stary motyw).
             val settings by store.settings.collectAsState(initial = initialSettings)
             val entries by store.entries.collectAsState(initial = initialEntries)
+            AppLanguage.polish.collectAsState() // zmiana języka też przerysowuje widget
             val (state, palette) = buildWidgetState(settings, entries)
             GlanceTheme { WidgetBody(state, palette) }
         }
@@ -175,7 +178,7 @@ private fun WidgetState.statusLine() =
 
 /** Wersja dla 2×2: „1/4 dni · status” – krótsza od pełnej, żeby zmieściła się w wąskiej kolumnie. */
 private fun WidgetState.mediumStatusLine() =
-    "$drinkingDays/$dayLimit dni · " + if (status == Status.OVER && overUnits > 0) "+${fmt(overUnits)} SU" else statusText
+    tr("$drinkingDays/$dayLimit dni · ", "$drinkingDays/$dayLimit days · ") + if (status == Status.OVER && overUnits > 0) "+${fmt(overUnits)} SU" else statusText
 
 /** Wersja dla 2×1: same liczby dni, żeby zmieścił się cały status. */
 private fun WidgetState.compactStatusLine() =
@@ -386,7 +389,7 @@ private fun MeterOrLimit(s: WidgetState, p: Palette, width: Dp) {
         }
         s.meter?.let {
             Spacer(GlanceModifier.height(3.dp))
-            Text("Wkurw: ${it.percent}% · ${it.mood}", style = textStyle(p.muted, 10.sp), maxLines = 1)
+            Text(tr("Wkurw: ${it.percent}% · ${it.mood}", "Fury: ${it.percent}% · ${it.mood}"), style = textStyle(p.muted, 10.sp), maxLines = 1)
         }
     }
 }

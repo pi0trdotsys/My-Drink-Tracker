@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.devqube.drinktracker.data.AppLanguage
 import com.devqube.drinktracker.ui.AppRoot
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.theme.DrinkTrackerTheme
@@ -29,7 +30,10 @@ class MainActivity : ComponentActivity() {
     /** Licznik próśb o otwarcie ekranu logowania (np. z przycisku na widgecie). */
     private var openLogRequests by mutableIntStateOf(0)
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppLanguage.refresh(this)
         showAppSplash()
         super.onCreate(savedInstanceState)
         AppUpdater.start(application)

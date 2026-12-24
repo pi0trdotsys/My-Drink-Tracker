@@ -1,6 +1,5 @@
 package com.devqube.drinktracker.data
 
-import java.util.Locale
 import kotlin.math.max
 
 /** Gęstość etanolu (g/ml). */
@@ -18,7 +17,29 @@ data class DrinkType(
     val abv: Double,
     /** true dla typów dodanych przez użytkownika. */
     val custom: Boolean = false,
+) {
+    /** Nazwa na ekran. Własne typy zostają tak, jak wpisał je użytkownik. */
+    val label: String get() = if (custom) name else drinkName(name)
+}
+
+/** Polskie i angielskie nazwy gotowych trunków oraz wpisów, którym nikt nie nadał nazwy. */
+private val DRINK_NAMES = listOf(
+    "Piwo" to "Beer",
+    "Lampka wina" to "Glass of wine",
+    "Kieliszek wódki" to "Shot of vodka",
+    "Whisky" to "Whisky",
+    "Gin z tonikiem" to "Gin and tonic",
+    "Drink" to "Cocktail",
+    "Prosecco" to "Prosecco",
+    "Trunek" to "Some drink",
 )
+
+/**
+ * Wpisy pamiętają nazwę z chwili zapisu, w dowolnym z dwóch języków. Zapisanych danych nie zmieniamy: tłumaczymy
+ * nazwę dopiero na ekranie i tylko wtedy, gdy nadała ją aplikacja, a nie użytkownik.
+ */
+fun drinkName(stored: String): String =
+    DRINK_NAMES.firstOrNull { (pl, en) -> stored == pl || stored == en }?.let { (pl, en) -> tr(pl, en) } ?: stored
 
 val DEFAULT_DRINK_TYPES: List<DrinkType> = listOf(
     DrinkType("beer", "Piwo", "🍺", 500, 5.0),
@@ -41,15 +62,15 @@ fun toGrams(volumeMl: Double, abv: Double): Double = volumeMl * (abv / 100.0) * 
 fun parseAbv(text: String): Double? =
     text.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it in 0.0..100.0 }
 
-/** Formatowanie z jednym miejscem po przecinku i polskim separatorem. */
-fun fmt(n: Double): String = String.format(Locale.US, "%.1f", n).replace(".", ",")
+/** Jedno miejsce po przecinku, z przecinkiem po polsku i kropką po angielsku. */
+fun fmt(n: Double): String = String.format(AppLanguage.locale, "%.1f", n)
 
 enum class Status { OK, WARN, OVER }
 
 fun statusLabel(status: Status): String = when (status) {
-    Status.OK -> "W normie"
-    Status.WARN -> "Uwaga"
-    Status.OVER -> "Przekroczono"
+    Status.OK -> tr("W normie", "Within limits")
+    Status.WARN -> tr("Uwaga", "Careful")
+    Status.OVER -> tr("Przekroczono", "Exceeded")
 }
 
 data class DayEntry(val label: String, val units: Double)
@@ -99,34 +120,40 @@ fun statusDetails(week: WeekData): StatusDetails {
     val ratio = if (week.unitLimit > 0) total / week.unitLimit else 0.0
 
     val reasons = mutableListOf<String>()
-    if (overUnits > 0) reasons.add("+${fmt(overUnits)} SU ponad limit")
-    if (overDays > 0) reasons.add("+$overDays dzień z alkoholem ponad limit")
+    if (overUnits > 0) reasons.add(tr("+${fmt(overUnits)} SU ponad limit", "+${fmt(overUnits)} SU over the limit"))
+    if (overDays > 0) reasons.add(tr("+${days(overDays)} z alkoholem ponad limit", "+${days(overDays)} with alcohol over the limit"))
     if (status == Status.WARN) {
         if (overUnits == 0.0 && remainingUnits <= week.unitLimit * (1 - week.warnRatio))
-            reasons.add("zostało ${fmt(remainingUnits)} SU")
-        if (overDays == 0 && remainingDays == 0) reasons.add("wykorzystane wszystkie dni")
+            reasons.add(tr("zostało ${fmt(remainingUnits)} SU", "${fmt(remainingUnits)} SU left"))
+        if (overDays == 0 && remainingDays == 0) reasons.add(tr("wykorzystane wszystkie dni", "no drinking days left"))
     }
 
     val headline: String
     val message: String
     when (status) {
         Status.OVER -> {
-            headline = "Limit przekroczony"
+            headline = tr("Limit przekroczony", "Over the limit")
             message = if (overUnits > 0)
-                "Przekroczono tygodniowy limit o ${fmt(overUnits)} SU. Zrób przerwę do końca tygodnia."
+                tr("Przekroczono tygodniowy limit o ${fmt(overUnits)} SU. Zrób przerwę do końca tygodnia.", "You are ${fmt(overUnits)} SU over the weekly limit. Take a break until the end of the week.")
             else
-                "Przekroczono limit dni z alkoholem ($drinkingDays/${week.dayLimit}). Zrób przerwę do końca tygodnia."
+                tr("Przekroczono limit dni z alkoholem ($drinkingDays/${week.dayLimit}). Zrób przerwę do końca tygodnia.", "Too many drinking days ($drinkingDays/${week.dayLimit}). Take a break until the end of the week.")
         }
         Status.WARN -> {
-            headline = "Blisko limitu"
+            headline = tr("Blisko limitu", "Close to the limit")
             message = if (remainingUnits > 0)
-                "Zostało tylko ${fmt(remainingUnits)} SU i $remainingDays dni z alkoholem."
+                tr(
+                    "Zostało tylko ${fmt(remainingUnits)} SU i ${days(remainingDays)} z alkoholem.",
+                    "Only ${fmt(remainingUnits)} SU and ${days(remainingDays)} with alcohol left.",
+                )
             else
-                "Wykorzystano cały limit dni z alkoholem w tym tygodniu."
+                tr("Wykorzystano cały limit dni z alkoholem w tym tygodniu.", "You have used all your drinking days this week.")
         }
         Status.OK -> {
-            headline = "W normie"
-            message = "Zostało ${fmt(remainingUnits)} SU i $remainingDays dni z alkoholem."
+            headline = tr("W normie", "Within limits")
+            message = tr(
+                "Zostało ${fmt(remainingUnits)} SU i ${days(remainingDays)} z alkoholem.",
+                "${fmt(remainingUnits)} SU and ${days(remainingDays)} with alcohol left.",
+            )
         }
     }
 

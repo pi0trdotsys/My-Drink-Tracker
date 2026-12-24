@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Drink Tracker</string>
+    <string name="widget_label">Spożycie alkoholu</string>
+    <string name="widget_description">Tygodniowy licznik jednostek SU, wykres dni i status limitu.</string>
+    <string name="widget_preview_title">TEN TYDZIEŃ</string>
+    <string name="widget_preview_total">4,4 / 14 SU</string>
+    <string name="widget_preview_status">W normie</string>
+</resources>

@@ -37,11 +37,11 @@ Tapping the widget opens the app, and the button opens the log screen. The comme
 
 ## Kropi
 
-Every logged drink also goes to [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy) as alcohol, with its volume, time and name, and Kropi raises the water goal for that day. Backdated entries need Kropi 1.14 or newer. The switch is in **Ustawienia → Wpisy** (Settings → Entries).
+Every logged drink also goes to [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy) as alcohol, with its volume, time and name, and Kropi raises the water goal for that day. Backdated entries need Kropi 1.14 or newer. The switch is in **Settings → Entries**.
 
 ## Grażyna theme (18+)
 
-An experimental joke: an angry wife who swears, nags and threatens with a frying pan, always so that you drink less. You turn it on in **Ustawienia → Motyw** (Settings → Theme) after a confirmation and can go back with one tap. It also turns on the reminders during the day.
+An experimental joke: an angry wife who swears, nags and threatens with a frying pan, always so that you drink less. You turn it on in **Settings → Theme** after a confirmation and can go back with one tap. It also turns on the reminders during the day.
 
 - Leopard print with lipstick pink in the app and on the widget.
 - Her own texts in the app, in notifications and on the widget, with 25 nicknames, and different ones in the morning, after 16:00 and in the evening.

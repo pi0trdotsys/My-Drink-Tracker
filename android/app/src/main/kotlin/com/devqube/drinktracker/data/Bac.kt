@@ -2,9 +2,11 @@ package com.devqube.drinktracker.data
 
 import kotlin.math.max
 
-enum class Sex(val label: String, val r: Double) {
-    MALE("Mężczyzna", 0.68),
-    FEMALE("Kobieta", 0.55),
+enum class Sex(private val pl: String, private val en: String, val r: Double) {
+    MALE("Mężczyzna", "Male", 0.68),
+    FEMALE("Kobieta", "Female", 0.55);
+
+    val label: String get() = tr(pl, en)
 }
 
 /** Tempo eliminacji alkoholu z krwi (‰ na godzinę). */
@@ -21,12 +23,29 @@ data class BacEstimate(
     val level: BacLevel,
 )
 
-enum class BacLevel(val label: String, val note: String) {
-    SOBER("Trzeźwy", "Brak alkoholu we krwi"),
+enum class BacLevel {
+    SOBER,
+
     // Poniżej limitu też odradzamy jazdę: wynik to szacunek, a alkohol działa od pierwszego kieliszka.
-    LIGHT("Alkohol we krwi", "Nie prowadź, dopóki nie spadnie do zera"),
-    IMPAIRED("Nie prowadź", "Alkohol spowalnia refleks i osłabia ocenę sytuacji"),
-    HIGH("Bardzo dużo", "Nie prowadź i zadbaj o bezpieczeństwo"),
+    LIGHT,
+    IMPAIRED,
+    HIGH;
+
+    val label: String
+        get() = when (this) {
+            SOBER -> tr("Trzeźwy", "Sober")
+            LIGHT -> tr("Alkohol we krwi", "Alcohol in your blood")
+            IMPAIRED -> tr("Nie prowadź", "Don't drive")
+            HIGH -> tr("Bardzo dużo", "Very high")
+        }
+
+    val note: String
+        get() = when (this) {
+            SOBER -> tr("Brak alkoholu we krwi", "No alcohol in your blood")
+            LIGHT -> tr("Nie prowadź, dopóki nie spadnie do zera", "Don't drive until it drops to zero")
+            IMPAIRED -> tr("Alkohol spowalnia refleks i osłabia ocenę sytuacji", "Alcohol slows your reactions and clouds your judgement")
+            HIGH -> tr("Nie prowadź i zadbaj o bezpieczeństwo", "Don't drive, and stay safe")
+        }
 }
 
 private const val MILLIS_PER_HOUR = 3_600_000.0

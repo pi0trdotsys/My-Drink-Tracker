@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TEN TYDZIEŃ"
+        android:text="@string/widget_preview_title"
         android:textColor="@color/muted"
         android:textSize="10sp"
         android:letterSpacing="0.15" />
@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="4,4 / 14 SU"
+        android:text="@string/widget_preview_total"
         android:textColor="@color/foreground"
         android:textStyle="bold"
         android:textSize="22sp" />
@@ -26,7 +26,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="W normie"
+        android:text="@string/widget_preview_status"
         android:textColor="@color/ok"
         android:textSize="12sp" />
 </LinearLayout>

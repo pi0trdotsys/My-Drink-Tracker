@@ -5,6 +5,7 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 ## 1.5.0
 
 ### Nowości
+- Aplikacja mówi też po angielsku, razem z Grażyną. Język jest taki jak w telefonie, a w ustawieniach możesz wybrać inny. Twoje wpisy i własne trunki zostają bez zmian.
 - Animowany ekran startowy: kieliszek się napełnia, a na koniec wpada do niego wisienka. Na dole jest logo NullPointer Studio (Android 12 i nowsze).
 - Znak studia na końcu ustawień.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.

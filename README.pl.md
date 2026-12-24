@@ -17,7 +17,7 @@
 
 Wpisujesz, co było wypite, a aplikacja przelicza to na jednostki standardowe (SU), więc piwo, wino i wódkę można do siebie dodać. Wykres dni tygodnia i widget na ekranie głównym pokazują, ile zostało z limitu, który ustawiasz samodzielnie. Aplikacja szacuje też poziom alkoholu we krwi i odradza jazdę.
 
-W telefonie aplikacja nazywa się **Drink Tracker** i jest po polsku.
+W telefonie aplikacja nazywa się **Drink Tracker** i jest po polsku i po angielsku.
 
 ## Zrzuty ekranu
 

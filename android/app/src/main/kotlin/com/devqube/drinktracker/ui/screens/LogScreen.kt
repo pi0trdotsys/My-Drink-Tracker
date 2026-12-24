@@ -1,11 +1,14 @@
 package com.devqube.drinktracker.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,8 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Schedule
@@ -41,9 +42,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import android.widget.Toast
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -52,11 +52,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.devqube.drinktracker.data.DrinkType
 import com.devqube.drinktracker.data.KropiSync
 import com.devqube.drinktracker.data.combineDateTime
+import com.devqube.drinktracker.data.drinkName
 import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.formatEntryTime
 import com.devqube.drinktracker.data.formatWhenLabel
 import com.devqube.drinktracker.data.pickerDateMillis
 import com.devqube.drinktracker.data.toUnits
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.Card
 import com.devqube.drinktracker.ui.components.Eyebrow
@@ -74,7 +76,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     var selectedId by remember { mutableStateOf(types.firstOrNull()?.id) }
-    var name by remember { mutableStateOf(types.firstOrNull()?.name ?: "Trunek") }
+    var name by remember { mutableStateOf(types.firstOrNull()?.label ?: tr("Trunek", "Some drink")) }
     var volume by remember { mutableStateOf((types.firstOrNull()?.volumeMl ?: 500).toFloat()) }
     var abv by remember { mutableStateOf((types.firstOrNull()?.abv ?: 5.0).toFloat()) }
 
@@ -86,7 +88,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
     fun select(t: DrinkType) {
         selectedId = t.id
-        name = t.name
+        name = t.label
         volume = t.volumeMl.toFloat()
         abv = t.abv.toFloat()
     }
@@ -106,9 +108,9 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     pickedDateUtc = dateState.selectedDateMillis
                     showDate = false
                     showTime = true
-                }) { Text("Dalej") }
+                }) { Text(tr("Dalej", "Next")) }
             },
-            dismissButton = { TextButton(onClick = { showDate = false }) { Text("Anuluj") } },
+            dismissButton = { TextButton(onClick = { showDate = false }) { Text(tr("Anuluj", "Cancel")) } },
         ) { DatePicker(state = dateState) }
     }
 
@@ -127,12 +129,12 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     whenMillis = combineDateTime(base, timeState.hour, timeState.minute)
                         .coerceAtMost(System.currentTimeMillis())
                     showTime = false
-                }) { Text("Ustaw") }
+                }) { Text(tr("Ustaw", "Set")) }
             },
-            dismissButton = { TextButton(onClick = { showTime = false }) { Text("Anuluj") } },
+            dismissButton = { TextButton(onClick = { showTime = false }) { Text(tr("Anuluj", "Cancel")) } },
         ) {
             Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Godzina", style = MaterialTheme.typography.titleMedium)
+                Text(tr("Godzina", "Time"), style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(16.dp))
                 TimePicker(state = timeState)
             }
@@ -164,14 +166,14 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Nazwa wpisu") },
+                label = { Text(tr("Nazwa wpisu", "Name of the entry")) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
 
             Spacer(Modifier.height(16.dp))
             LabeledSlider(
-                label = "Objętość",
+                label = tr("Objętość", "Volume"),
                 valueText = "${volume.toInt()} ml",
                 value = volume,
                 onValueChange = { volume = it },
@@ -180,7 +182,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(8.dp))
             LabeledSlider(
-                label = "Zawartość alkoholu",
+                label = tr("Zawartość alkoholu", "Alcohol content"),
                 valueText = "${fmt(abv.toDouble())}%",
                 value = abv,
                 onValueChange = { abv = it },
@@ -188,9 +190,9 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             )
 
             Spacer(Modifier.height(16.dp))
-            // "Kiedy" – logowanie wstecz: domyślnie teraz, można wybrać przeszłą datę/godzinę.
+            // tr("Kiedy", "When") – logowanie wstecz: domyślnie teraz, można wybrać przeszłą datę/godzinę.
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Kiedy", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+                Text(tr("Kiedy", "When"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
                 Row(
                     Modifier
                         .clip(RoundedCornerShape(14.dp))
@@ -203,14 +205,14 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     Icon(Icons.Default.Schedule, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.height(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        whenMillis?.let { formatWhenLabel(it) } ?: "Teraz",
+                        whenMillis?.let { formatWhenLabel(it) } ?: tr("Teraz", "Now"),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Medium,
                     )
                 }
                 if (whenMillis != null) {
                     IconButton(onClick = { whenMillis = null }) {
-                        Icon(Icons.Default.Close, contentDescription = "Wyczyść", tint = colors.muted)
+                        Icon(Icons.Default.Close, contentDescription = tr("Wyczyść", "Clear"), tint = colors.muted)
                     }
                 }
             }
@@ -225,7 +227,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Eyebrow("Przelicznik")
+                    Eyebrow(tr("Przelicznik", "Converted"))
                     Text("${fmt(units)} SU", fontSize = 30.sp, fontWeight = FontWeight.Black)
                 }
                 Box(
@@ -234,7 +236,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                         .background(MaterialTheme.colorScheme.primary)
                         .clickable {
                             val entry = vm.addDrink(
-                                name.ifBlank { "Trunek" },
+                                name.ifBlank { tr("Trunek", "Some drink") },
                                 volume.toDouble(),
                                 abv.toDouble(),
                                 timestamp = whenMillis ?: System.currentTimeMillis(),
@@ -245,10 +247,10 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                             if (settings.kropiSync) {
                                 when (KropiSync.send(context, entry)) {
                                     KropiSync.Result.NeedsUpdateForBackdated -> Toast.makeText(
-                                        context, "Kropi: zaktualizuj aplikację, by przekazywać wpisy wsteczne", Toast.LENGTH_LONG,
+                                        context, tr("Kropi: zaktualizuj aplikację, by przekazywać wpisy wsteczne", "Kropi: update the app to pass on backdated entries"), Toast.LENGTH_LONG,
                                     ).show()
                                     KropiSync.Result.Failed -> Toast.makeText(
-                                        context, "Nie udało się przekazać wpisu do Kropi", Toast.LENGTH_SHORT,
+                                        context, tr("Nie udało się przekazać wpisu do Kropi", "Could not pass the entry on to Kropi"), Toast.LENGTH_SHORT,
                                     ).show()
                                     else -> Unit
                                 }
@@ -265,7 +267,7 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             Eyebrow(LocalVoice.current.recentTitle)
             Spacer(Modifier.height(8.dp))
             if (entries.isEmpty()) {
-                Text("Brak wpisów w tym tygodniu. Dodaj pierwszy trunek powyżej.", color = colors.muted, style = MaterialTheme.typography.bodyMedium)
+                Text(tr("Brak wpisów w tym tygodniu. Dodaj pierwszy trunek powyżej.", "No entries this week. Add your first drink above."), color = colors.muted, style = MaterialTheme.typography.bodyMedium)
             } else {
                 entries.take(20).forEach { e ->
                     val (day, time) = formatEntryTime(e.timestamp)
@@ -274,12 +276,12 @@ fun LogScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(e.name, style = MaterialTheme.typography.bodyLarge)
+                            Text(drinkName(e.name), style = MaterialTheme.typography.bodyLarge)
                             Text("$day, $time", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
                         }
                         Text("${fmt(e.unitsFor(settings.gramsPerUnit))} SU", color = colors.muted)
                         IconButton(onClick = { vm.deleteEntry(e.id) }) {
-                            Icon(Icons.Default.Close, contentDescription = "Usuń", tint = colors.muted)
+                            Icon(Icons.Default.Close, contentDescription = tr("Usuń", "Delete"), tint = colors.muted)
                         }
                     }
                 }
@@ -306,7 +308,7 @@ private fun DrinkChip(type: DrinkType, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(type.emoji, fontSize = 20.sp)
         Spacer(Modifier.height(6.dp))
-        Text(type.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 2)
+        Text(type.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 2)
         Text(
             "${type.volumeMl} ml · ${fmt(type.abv)}%",
             style = MaterialTheme.typography.labelSmall,

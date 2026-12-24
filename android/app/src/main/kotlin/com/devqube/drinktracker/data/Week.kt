@@ -9,8 +9,7 @@ import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-private val DAY_LABELS = listOf("Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd")
-private val PL = Locale("pl", "PL")
+private val DAY_LABELS get() = tr("Pn Wt Śr Cz Pt So Nd", "Mo Tu We Th Fr Sa Su").split(' ')
 
 /** Milisekundy do najbliższej północy (+30 s zapasu, by trafić już w nowy dzień). */
 fun millisUntilNextMidnight(now: java.time.ZonedDateTime): Long {
@@ -57,8 +56,8 @@ fun buildWeek(
 }
 
 private fun formatRange(from: LocalDate, to: LocalDate): String {
-    val m1 = from.month.getDisplayName(TextStyle.SHORT, PL).take(3)
-    val m2 = to.month.getDisplayName(TextStyle.SHORT, PL).take(3)
+    val m1 = from.month.getDisplayName(TextStyle.SHORT, AppLanguage.locale).take(3)
+    val m2 = to.month.getDisplayName(TextStyle.SHORT, AppLanguage.locale).take(3)
     return "${from.dayOfMonth} $m1 – ${to.dayOfMonth} $m2"
 }
 
@@ -83,9 +82,9 @@ fun formatWhenLabel(millis: Long, zone: ZoneId = ZoneId.systemDefault()): String
     val time = String.format(Locale.US, "%02d:%02d", dt.hour, dt.minute)
     val today = LocalDate.now(zone)
     return if (dt.toLocalDate() == today) {
-        "Dziś, $time"
+        tr("Dziś, $time", "Today, $time")
     } else {
-        val m = dt.month.getDisplayName(TextStyle.SHORT, PL).take(3)
+        val m = dt.month.getDisplayName(TextStyle.SHORT, AppLanguage.locale).take(3)
         "${dt.dayOfMonth} $m, $time"
     }
 }
@@ -102,7 +101,7 @@ fun combineDateTime(dateUtcMillis: Long, hour: Int, minute: Int, zone: ZoneId = 
 
 fun formatEntryTime(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): Pair<String, String> {
     val dt: LocalDateTime = Instant.ofEpochMilli(timestamp).atZone(zone).toLocalDateTime()
-    val day = dt.dayOfWeek.getDisplayName(TextStyle.FULL, PL).replaceFirstChar { it.uppercase(PL) }
+    val day = dt.dayOfWeek.getDisplayName(TextStyle.FULL, AppLanguage.locale).replaceFirstChar { it.uppercase(AppLanguage.locale) }
     val time = String.format(Locale.US, "%02d:%02d", dt.hour, dt.minute)
     return day to time
 }
