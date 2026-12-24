@@ -10,6 +10,13 @@ Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 - Znak studia na końcu ustawień.
 - Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
 
+### English
+
+- The app now speaks English too, Grażyna included. The language follows the phone, and you can pick another one in the settings. Your entries and your own drinks stay as they were.
+- Animated start screen: a glass fills up and a cherry drops in at the end. The NullPointer Studio logo is at the bottom (Android 12 and newer).
+- The studio mark is at the end of the settings.
+- Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+
 ## 1.4.0
 
 ### Ważne
