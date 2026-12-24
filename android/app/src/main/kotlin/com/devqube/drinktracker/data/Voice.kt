@@ -49,8 +49,8 @@ interface Voice {
 }
 
 fun voiceFor(theme: AppTheme, vulgarity: Vulgarity = Vulgarity.MAX): Voice = when (theme) {
-    AppTheme.CLASSIC -> ClassicVoice
-    AppTheme.GRAZYNA -> GrazynaVoice(vulgarity)
+    AppTheme.CLASSIC -> if (AppLanguage.polish.value) ClassicVoice else EnglishClassicVoice
+    AppTheme.GRAZYNA -> if (AppLanguage.polish.value) GrazynaVoice(vulgarity) else EnglishGrazynaVoice(vulgarity)
 }
 
 object ClassicVoice : Voice {
@@ -315,7 +315,7 @@ class GrazynaVoice(
                 if (details.overUnits > 0) "Przekroczyłeś o ${fmt(details.overUnits)} SU. Do poniedziałku ani kropli, ${nick()}."
                 else "Dni z piciem przekroczone (${details.drinkingDays}/${details.drinkingDays - details.overDays}). Do poniedziałku ani kropli, ${nick()}."
             else -> "Hamuj, ${nick()} 🩴" to
-                "Zostało ci ledwo ${fmt(details.remainingUnits)} SU i ${details.remainingDays} dni. Nie przeginaj, ${curse()}."
+                "Zostało ci ledwo ${fmt(details.remainingUnits)} SU i ${days(details.remainingDays)}. Nie przeginaj, ${curse()}."
         }
     }
 
@@ -329,7 +329,7 @@ class GrazynaVoice(
         }
         val remaining = details.remainingUnits
         val beers = Fancy.beersLeft(remaining, oneBeerUnits)
-        val days = if (details.remainingDays > 0) " i ${details.remainingDays} dni" else ", a dni z piciem już nie masz"
+        val days = if (details.remainingDays > 0) " i ${days(details.remainingDays)}" else ", a dni z piciem już nie masz"
         when {
             remaining <= 0.05 ->
                 "To był ostatni. OSTATNI, kurwa 🍳" to
@@ -349,7 +349,7 @@ class GrazynaVoice(
     override fun weeklyMessage(details: StatusDetails, streak: Int): Pair<String, String> = words().run {
         val body = when (details.status) {
             Status.OK -> "${fmt(details.total)} SU. Jak na ciebie to cud, ${nick()}. Nie przyzwyczajaj się do pochwał."
-            Status.WARN -> "Ledwo się zmieściłeś: ${fmt(details.total)} SU w ${details.drinkingDays} dni. Następny tydzień mniej, obiecujesz? Ta, jasne, ${nick()}."
+            Status.WARN -> "Ledwo się zmieściłeś: ${fmt(details.total)} SU w ${days(details.drinkingDays)}. Następny tydzień mniej, obiecujesz? Ta, jasne, ${nick()}."
             Status.OVER -> hard(
                 "Przechlałeś limit (${fmt(details.total)} SU), ${nick()}. Ja pierdolę, od poniedziałku nowe życie, jak co tydzień, nie?",
                 "Przechlałeś limit (${fmt(details.total)} SU), ${nick()}. Od poniedziałku nowe życie, jak co tydzień, nie?",

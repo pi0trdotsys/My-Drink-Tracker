@@ -30,6 +30,7 @@ import com.devqube.drinktracker.data.buildWeek
 import com.devqube.drinktracker.data.currentBac
 import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.statusDetails
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.AlcoholWidgetCard
 import com.devqube.drinktracker.ui.components.Card
@@ -87,7 +88,7 @@ fun HomeScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
         // Podgląd widgetu w mniejszych rozmiarach (skalowalny do 2x1).
         Column {
-            Eyebrow("Podgląd widgetu")
+            Eyebrow(tr("Podgląd widgetu", "Widget preview"))
             Spacer(Modifier.height(10.dp))
             AlcoholWidgetCard(week = week, size = WidgetSize.S2x2)
             Spacer(Modifier.height(12.dp))
@@ -116,7 +117,7 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 // „0,0” obok ostrzeżenia wyglądałoby jak zgoda na jazdę.
-                if (bac.level != BacLevel.SOBER && bac.perMille < 0.1) "<0,1" else fmt(bac.perMille),
+                if (bac.level != BacLevel.SOBER && bac.perMille < 0.1) tr("<0,1", "<0.1") else fmt(bac.perMille),
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Black,
                 color = accent,
@@ -131,7 +132,7 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
         if (bac.level != BacLevel.SOBER) {
             Spacer(Modifier.height(6.dp))
             Text(
-                "Trzeźwość ok. za ${fmt(bac.hoursToSober)} h (wzór Widmarka, wartość orientacyjna).",
+                tr("Trzeźwość ok. za ${fmt(bac.hoursToSober)} h (wzór Widmarka, wartość orientacyjna).", "Sober in about ${fmt(bac.hoursToSober)} h (Widmark formula, only an estimate)."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.muted,
             )
@@ -143,8 +144,8 @@ private fun BacCard(bac: BacEstimate, settings: AppSettings) {
 private fun StatRow(total: Double, unitLimit: Double, days: Int, dayLimit: Int, streak: Int) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         StatTile("${fmt(total)}", "/ ${unitLimit.toInt()} SU", Modifier.weight(1f))
-        StatTile("$days", "/ $dayLimit dni", Modifier.weight(1f))
-        StatTile("${Fancy.streakBadge(streak)} $streak", "trzeźwych dni", Modifier.weight(1f))
+        StatTile("$days", tr("/ $dayLimit dni", "/ $dayLimit days"), Modifier.weight(1f))
+        StatTile("${Fancy.streakBadge(streak)} $streak", tr("trzeźwych dni", "sober days"), Modifier.weight(1f))
     }
 }
 

@@ -23,20 +23,24 @@ data class DrinkEntry(
 fun newEntryId(): Long = java.util.UUID.randomUUID().mostSignificantBits and Long.MAX_VALUE
 
 /** Motyw aplikacji: wygląd, teksty, dźwięki powiadomień i widget. */
-enum class AppTheme(val label: String) {
-    CLASSIC("Klasyczny"),
+enum class AppTheme(private val pl: String, private val en: String) {
+    CLASSIC("Klasyczny", "Classic"),
 
     /** Eksperymentalny, 18+: wulgarne, memiczne komentarze „wkurzonej żony”. */
-    GRAZYNA("Grażyna 🍳"),
+    GRAZYNA("Grażyna 🍳", "Grażyna 🍳");
+
+    val label: String get() = tr(pl, en)
 }
 
 /** Jak mocno przeklina Grażyna. */
-enum class Vulgarity(val label: String) {
+enum class Vulgarity(private val pl: String, private val en: String) {
     /** Ksywki i „kurwa”, bez najcięższych przekleństw. */
-    SHARP("Ostry"),
+    SHARP("Ostry", "Sharp"),
 
     /** Wszystko: „ja pierdolę”, „najebany”, „w pizdu” itd. */
-    MAX("Bez hamulców"),
+    MAX("Bez hamulców", "No brakes");
+
+    val label: String get() = tr(pl, en)
 }
 
 /** Wszystkie ustawienia użytkownika. */

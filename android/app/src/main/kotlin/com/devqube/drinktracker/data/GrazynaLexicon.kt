@@ -3,6 +3,16 @@ package com.devqube.drinktracker.data
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+/** Słowa Grażyny w jednym języku. */
+interface Lexicon {
+    val nicknames: List<String>
+    val cursesSharp: List<String>
+    val cursesMax: List<String>
+    val drunkSharp: List<String>
+    val drunkMax: List<String>
+    val hardRoots: List<String>
+}
+
 /**
  * Słownik motywu Grażyna. Ksywki są w wołaczu („Hamuj, ochlapusie”), bo Grażyna zawsze
  * zwraca się bezpośrednio. Przekleństwa i stany upojenia mają dwa poziomy – [Vulgarity.SHARP]
@@ -10,26 +20,26 @@ import kotlin.math.roundToInt
  *
  * Zasada: obelgi dotyczą wyłącznie picia – nic o pochodzeniu, orientacji, wyglądzie czy chorobie.
  */
-object GrazynaLexicon {
+object GrazynaLexicon : Lexicon {
 
-    val nicknames = listOf(
+    override val nicknames = listOf(
         "pijusie", "moczymordo", "ochlapusie", "opoju", "pijaczyno", "chlejusie", "alkusie",
         "menelu", "żulu", "łajzo", "łachudro", "gnoju", "gamoniu", "cymbale", "ćwoku",
         "darmozjadzie", "żłopaczu", "gąbko", "beczko bez dna", "kuflu z nogami",
         "piwoszu z bożej łaski", "browarniku", "Januszu", "Mirku", "Sebixie",
     )
 
-    val cursesSharp = listOf("kurwa", "kurwa mać", "do cholery", "psia mać", "jasna cholera")
-    val cursesMax = cursesSharp + listOf("ja pierdolę", "do chuja pana", "ożeż kurwa", "kurwa jego mać")
+    override val cursesSharp = listOf("kurwa", "kurwa mać", "do cholery", "psia mać", "jasna cholera")
+    override val cursesMax = cursesSharp + listOf("ja pierdolę", "do chuja pana", "ożeż kurwa", "kurwa jego mać")
 
-    val drunkSharp = listOf(
+    override val drunkSharp = listOf(
         "nawalony", "nachlany", "narąbany", "zalany w trupa", "pijany jak świnia",
         "w sztok pijany", "na bani", "zrobiony", "wstawiony",
     )
-    val drunkMax = drunkSharp + listOf("najebany", "w trzy dupy", "najebany jak stodoła")
+    override val drunkMax = drunkSharp + listOf("najebany", "w trzy dupy", "najebany jak stodoła")
 
     /** Rdzenie słów zarezerwowanych dla [Vulgarity.MAX] (używane też w testach). */
-    val hardRoots = listOf("pierdol", "pierdal", "chuj", "pizd", "jeb")
+    override val hardRoots = listOf("pierdol", "pierdal", "chuj", "pizd", "jeb")
 }
 
 private fun String.cap() = replaceFirstChar { it.uppercase() }
@@ -38,14 +48,15 @@ private fun String.cap() = replaceFirstChar { it.uppercase() }
  * Losowanie słów z [GrazynaLexicon] dla danego ziarna. To samo ziarno daje te same słowa,
  * a różne indeksy [i] – różne słowa w jednym zdaniu.
  */
-class Words(val level: Vulgarity, val seed: Int) {
+class Words(val level: Vulgarity, val seed: Int, private val lexicon: Lexicon = GrazynaLexicon) {
     private fun <T> at(list: List<T>, i: Int): T = list[Math.floorMod(seed * 31 + i * 17, list.size)]
 
-    fun nick(i: Int = 0) = at(GrazynaLexicon.nicknames, i)
+    fun nick(i: Int = 0) = at(lexicon.nicknames, i)
     fun Nick(i: Int = 0) = nick(i).cap()
-    fun curse(i: Int = 0) = at(if (level == Vulgarity.MAX) GrazynaLexicon.cursesMax else GrazynaLexicon.cursesSharp, i)
+    fun curse(i: Int = 0) = at(if (level == Vulgarity.MAX) lexicon.cursesMax else lexicon.cursesSharp, i)
     fun Curse(i: Int = 0) = curse(i).cap()
-    fun drunk(i: Int = 0) = at(if (level == Vulgarity.MAX) GrazynaLexicon.drunkMax else GrazynaLexicon.drunkSharp, i)
+    fun drunk(i: Int = 0) = at(if (level == Vulgarity.MAX) lexicon.drunkMax else lexicon.drunkSharp, i)
+    fun Drunk(i: Int = 0) = drunk(i).cap()
 
     /** Wariant zależny od poziomu: ostrzejszy przy MAX, łagodniejszy przy SHARP. */
     fun hard(max: String, sharp: String) = if (level == Vulgarity.MAX) max else sharp
@@ -74,11 +85,11 @@ fun wrathPercent(d: StatusDetails): Int {
 }
 
 fun wrathLabel(percent: Int): String = when {
-    percent >= 100 -> "dzwoni do teściowej"
-    percent >= 75 -> "patelnia w dłoni"
-    percent >= 50 -> "szuka wałka"
-    percent >= 25 -> "łypie krzywo"
-    else -> "spokojna"
+    percent >= 100 -> tr("dzwoni do teściowej", "ringing her mother")
+    percent >= 75 -> tr("patelnia w dłoni", "pan in hand")
+    percent >= 50 -> tr("szuka wałka", "hunting for the rolling pin")
+    percent >= 25 -> tr("łypie krzywo", "giving you the look")
+    else -> tr("spokojna", "calm")
 }
 
 /** Czym Grażyna grozi przy danym statusie (ikona na widgecie i karcie). */

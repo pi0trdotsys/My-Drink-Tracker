@@ -43,6 +43,7 @@ import com.devqube.drinktracker.data.WeekData
 import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.statusDetails
 import com.devqube.drinktracker.data.statusLabel
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.ui.theme.LocalDrinkColors
 import com.devqube.drinktracker.ui.theme.LocalVoice
 import kotlin.math.max
@@ -180,7 +181,7 @@ private fun Large4x2(week: WeekData, status: Status, shell: Modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
             Column {
                 ShimmerTotal(d.total, week.unitLimit.toInt(), status, big = true)
-                Text("/ ${week.unitLimit.toInt()} SU limitu", fontSize = 12.sp, color = colors.muted, modifier = Modifier.padding(top = 4.dp))
+                Text(tr("/ ${week.unitLimit.toInt()} SU limitu", "/ ${week.unitLimit.toInt()} SU limit"), fontSize = 12.sp, color = colors.muted, modifier = Modifier.padding(top = 4.dp))
             }
             Spacer(Modifier.width(16.dp))
             Box(Modifier.weight(1f)) {
@@ -404,7 +405,7 @@ private fun MeterBar(d: StatusDetails, status: Status) {
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         LimitBar(meter.percent / 100.0, status)
-        Text("Wkurw Grażyny: ${meter.percent}% · ${meter.mood}", fontSize = 11.sp, color = LocalDrinkColors.current.muted)
+        Text(tr("Wkurw Grażyny: ${meter.percent}% · ${meter.mood}", "Grażyna's fury: ${meter.percent}% · ${meter.mood}"), fontSize = 11.sp, color = LocalDrinkColors.current.muted)
     }
 }
 

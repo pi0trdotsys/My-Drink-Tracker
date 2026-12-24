@@ -9,7 +9,7 @@ This folder contains the app. What it is for, how to install it and what it conn
 - **Ready-made drinks:** beer (500 ml, 5%), wine (150 ml, 12%), vodka (50 ml, 40%), whisky (50 ml, 43%), gin and tonic (250 ml, 9%), cocktail (200 ml, 14%), prosecco (120 ml, 11%).
 - **Your own drinks:** name, emoji, volume and strength, added in Settings.
 - **Every entry can be adjusted:** volume from 25 to 750 ml, strength from 1 to 60%, and its own name.
-- **Backdating:** the `Kiedy` (When) field opens a date and time picker. The entry goes to the right day and doesn't raise the current blood alcohol level.
+- **Backdating:** the `When` field opens a date and time picker. The entry goes to the right day and doesn't raise the current blood alcohol level.
 - **History:** the last 20 entries, each with a delete button.
 - **Sound with every entry:** on by default. If you turn it off in Settings, you hear it only for the first entry of the week and when the status gets worse.
 
@@ -17,8 +17,8 @@ This folder contains the app. What it is for, how to install it and what it conn
 
 | Notification | When |
 |---|---|
-| Plan for the week, for example `Zostało Ci maksymalnie 2 piwa` (you have 2 beers left at most) | after every entry |
-| `Blisko limitu` (close to the limit) and `Stop na ten tydzień` (stop for this week) | after an entry that makes the status worse; it pops up over other apps |
+| Plan for the week, for example `You have at most 2 beers left` | after every entry |
+| `Close to the limit` and `Stop for this week` | after an entry that makes the status worse; it pops up over other apps |
 | Weekly summary | on Sunday around 20:00 |
 | Reminder during the day | at noon, around 17:00 and in the evening, at most once each |
 | New version of the app | once per version, without a sound |
@@ -37,17 +37,17 @@ Tapping the widget opens the app, and the button opens the log screen. The comme
 
 ## Kropi
 
-Every logged drink also goes to [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy) as alcohol, with its volume, time and name, and Kropi raises the water goal for that day. Backdated entries need Kropi 1.14 or newer. The switch is in **Ustawienia → Wpisy** (Settings → Entries).
+Every logged drink also goes to [Kropi](https://github.com/pi0trdotsys/Hydration-Buddy) as alcohol, with its volume, time and name, and Kropi raises the water goal for that day. Backdated entries need Kropi 1.14 or newer. The switch is in **Settings → Entries**.
 
 ## Grażyna theme (18+)
 
-An experimental joke: an angry wife who swears, nags and threatens with a frying pan, always so that you drink less. You turn it on in **Ustawienia → Motyw** (Settings → Theme) after a confirmation and can go back with one tap. It also turns on the reminders during the day.
+An experimental joke: an angry wife who swears, nags and threatens with a frying pan, always so that you drink less. You turn it on in **Settings → Theme** after a confirmation and can go back with one tap. It also turns on the reminders during the day.
 
 - Leopard print with lipstick pink in the app and on the widget.
 - Her own texts in the app, in notifications and on the widget, with 25 nicknames, and different ones in the morning, after 16:00 and in the evening.
 - Sounds of a frying pan and a slipper.
-- On the widget: a tool (slipper, frying pan or rolling pin), a bar showing how angry she is instead of the limit bar, a speech bubble and the `+ Przyznaję się` (I confess) button.
-- Two levels: `Bez hamulców` (no brakes, the default) and `Ostry` (harsh, without the strongest words).
+- On the widget: a tool (slipper, frying pan or rolling pin), a bar showing how angry she is instead of the limit bar, a speech bubble and the `+ I confess` button.
+- Two levels: `No brakes` (the default) and `Sharp` (without the strongest words).
 
 ## Small touches
 

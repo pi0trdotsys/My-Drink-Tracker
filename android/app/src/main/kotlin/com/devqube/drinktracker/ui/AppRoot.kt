@@ -20,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.devqube.drinktracker.data.AppLanguage
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.ui.screens.HomeScreen
 import com.devqube.drinktracker.ui.screens.LogScreen
 import com.devqube.drinktracker.ui.screens.SettingsScreen
@@ -27,10 +29,12 @@ import com.devqube.drinktracker.ui.theme.LocalDrinkColors
 import com.devqube.drinktracker.update.UpdateHost
 import com.devqube.drinktracker.update.UpdateTexts
 
-private enum class Tab(val label: String, val icon: ImageVector) {
-    HOME("Tydzień", Icons.Default.Home),
-    LOG("Zaloguj", Icons.Default.Add),
-    SETTINGS("Ustawienia", Icons.Default.Settings),
+private enum class Tab(private val pl: String, private val en: String, val icon: ImageVector) {
+    HOME("Tydzień", "Week", Icons.Default.Home),
+    LOG("Zaloguj", "Log", Icons.Default.Add),
+    SETTINGS("Ustawienia", "Settings", Icons.Default.Settings);
+
+    val label: String get() = tr(pl, en)
 }
 
 @Composable
@@ -69,5 +73,5 @@ fun AppRoot(vm: AppViewModel, openLogRequests: Int = 0) {
             Tab.SETTINGS -> SettingsScreen(vm, content)
         }
     }
-    UpdateHost(remember { UpdateTexts(true) })
+    UpdateHost(remember { UpdateTexts(AppLanguage.polish.value) })
 }

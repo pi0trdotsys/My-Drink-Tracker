@@ -1,5 +1,7 @@
 package com.devqube.drinktracker.ui.screens
 
+import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,30 +36,33 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.devqube.drinktracker.StudioBadge
+import com.devqube.drinktracker.data.AppLanguage
 import com.devqube.drinktracker.data.AppTheme
 import com.devqube.drinktracker.data.DrinkType
 import com.devqube.drinktracker.data.KropiSync
 import com.devqube.drinktracker.data.Sex
 import com.devqube.drinktracker.data.Vulgarity
+import com.devqube.drinktracker.data.days
 import com.devqube.drinktracker.data.fmt
 import com.devqube.drinktracker.data.parseAbv
 import com.devqube.drinktracker.data.toUnits
+import com.devqube.drinktracker.data.tr
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.Card
 import com.devqube.drinktracker.ui.components.Eyebrow
 import com.devqube.drinktracker.ui.components.SettingSlider
-import kotlin.math.roundToInt
 import com.devqube.drinktracker.ui.theme.LocalDrinkColors
 import com.devqube.drinktracker.update.UpdateCard
 import com.devqube.drinktracker.update.UpdateTexts
+import kotlin.math.roundToInt
 
 @Composable
 fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
@@ -75,11 +80,11 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Card {
-            Text("Ustawienia limitów", style = MaterialTheme.typography.headlineSmall)
+            Text(tr("Ustawienia limitów", "Limits"), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(16.dp))
 
             SettingSlider(
-                label = "Limit tygodniowy",
+                label = tr("Limit tygodniowy", "Weekly limit"),
                 value = settings.unitLimit.toFloat(),
                 valueText = { "${it.roundToInt()} SU" },
                 onCommit = { v -> vm.updateSettings { it.copy(unitLimit = v.roundToInt().toDouble()) } },
@@ -88,16 +93,16 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(10.dp))
             SettingSlider(
-                label = "Maks. dni z alkoholem w tygodniu",
+                label = tr("Maks. dni z alkoholem w tygodniu", "Max. drinking days a week"),
                 value = settings.dayLimit.toFloat(),
-                valueText = { "${it.roundToInt()} dni" },
+                valueText = { days(it.roundToInt()) },
                 onCommit = { v -> vm.updateSettings { it.copy(dayLimit = v.roundToInt()) } },
                 valueRange = 0f..7f,
                 steps = 6,
             )
             Spacer(Modifier.height(10.dp))
             SettingSlider(
-                label = "Definicja jednostki (g czystego etanolu)",
+                label = tr("Definicja jednostki (g czystego etanolu)", "One standard drink (g of pure ethanol)"),
                 value = settings.gramsPerUnit.toFloat(),
                 valueText = { "${it.roundToInt()} g" },
                 onCommit = { v -> vm.updateSettings { it.copy(gramsPerUnit = v.roundToInt()) } },
@@ -106,7 +111,7 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.height(10.dp))
             SettingSlider(
-                label = "Próg ostrzeżenia",
+                label = tr("Próg ostrzeżenia", "Warning threshold"),
                 value = settings.warnRatioPercent.toFloat(),
                 valueText = { p ->
                     val pct = (p / 5f).roundToInt() * 5
@@ -125,7 +130,7 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Powiadomienia (ostrzeżenia + podsumowanie tygodnia)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Text(tr("Powiadomienia (ostrzeżenia + podsumowanie tygodnia)", "Notifications (warnings and weekly summary)"), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                 Switch(
                     checked = settings.notificationsEnabled,
                     onCheckedChange = { c -> vm.updateSettings { it.copy(notificationsEnabled = c) } },
@@ -142,9 +147,9 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Przypomnienia w ciągu dnia", style = MaterialTheme.typography.bodyLarge)
+                    Text(tr("Przypomnienia w ciągu dnia", "Reminders during the day"), style = MaterialTheme.typography.bodyLarge)
                     Text(
-                        "Południe, ok. 17:00 i wieczór – tylko gdy jest powód (np. wczoraj było picie, limit przekroczony).",
+                        tr("Południe, ok. 17:00 i wieczór – tylko gdy jest powód (np. wczoraj było picie, limit przekroczony).", "Noon, around 17:00 and evening, only when there is a reason (e.g. you drank yesterday or passed the limit)."),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.muted,
                     )
@@ -160,12 +165,16 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
         // Dźwięk przy wpisach i integracja z Kropi.
         Card {
-            Text("Wpisy", style = MaterialTheme.typography.headlineSmall)
+            Text(tr("Wpisy", "Entries"), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(12.dp))
             SettingSwitchRow(
-                title = "Dźwięk przy każdym wpisie",
-                subtitle = "Wyłączony: dźwięk tylko przy pierwszym wpisie tygodnia i gdy status się pogarsza. " +
-                    "Wyskakujące okienko i tak pojawia się tylko wtedy.",
+                title = tr("Dźwięk przy każdym wpisie", "Sound with every entry"),
+                subtitle = tr(
+                    "Wyłączony: dźwięk tylko przy pierwszym wpisie tygodnia i gdy status się pogarsza. " +
+                        "Wyskakujące okienko i tak pojawia się tylko wtedy.",
+                    "Off: a sound only with the first entry of the week and when your status gets worse. " +
+                        "The pop-up appears only then anyway.",
+                ),
                 checked = settings.soundEveryLog && settings.notificationsEnabled,
                 enabled = settings.notificationsEnabled,
                 onChange = { c -> vm.updateSettings { it.copy(soundEveryLog = c) } },
@@ -189,16 +198,16 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
         // Sekcja BAC – masa ciała i płeć.
         Card {
-            Text("Kalkulator poziomu alkoholu", style = MaterialTheme.typography.headlineSmall)
+            Text(tr("Kalkulator poziomu alkoholu", "Blood alcohol calculator"), style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(6.dp))
             Text(
-                "Używane do szacowania promili we krwi (wzór Widmarka).",
+                tr("Używane do szacowania promili we krwi (wzór Widmarka).", "Used to estimate your blood alcohol level (Widmark formula)."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.muted,
             )
             Spacer(Modifier.height(14.dp))
             SettingSlider(
-                label = "Masa ciała",
+                label = tr("Masa ciała", "Body weight"),
                 value = settings.weightKg.toFloat(),
                 valueText = { "${it.roundToInt()} kg" },
                 onCommit = { v -> vm.updateSettings { it.copy(weightKg = v.roundToInt().toDouble()) } },
@@ -206,7 +215,7 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                 steps = 21,
             )
             Spacer(Modifier.height(14.dp))
-            Text("Płeć", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+            Text(tr("Płeć", "Sex"), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Sex.entries.forEach { s ->
@@ -222,15 +231,15 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
 
         Card {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Eyebrow("Typy trunków")
-                Text("+ Dodaj", color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { showAddType = true })
+                Eyebrow(tr("Typy trunków", "Types of drinks"))
+                Text(tr("+ Dodaj", "+ Add"), color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { showAddType = true })
             }
             Spacer(Modifier.height(8.dp))
             types.forEach { t ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(t.emoji, fontSize = 18.sp)
                     Spacer(Modifier.width(10.dp))
-                    Text(t.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    Text(t.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     Text(
                         "${t.volumeMl} ml · ${fmt(t.abv)}% · ${fmt(toUnits(t.volumeMl.toDouble(), t.abv, settings.gramsPerUnit))} SU",
                         style = MaterialTheme.typography.labelSmall,
@@ -238,14 +247,16 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
                     )
                     if (t.custom) {
                         IconButton(onClick = { vm.deleteCustomType(t.id) }) {
-                            Icon(Icons.Default.Close, contentDescription = "Usuń typ", tint = colors.muted)
+                            Icon(Icons.Default.Close, contentDescription = tr("Usuń typ", "Delete type"), tint = colors.muted)
                         }
                     }
                 }
             }
         }
 
-        Card { UpdateCard(texts = remember { UpdateTexts(true) }) }
+        LanguageCard()
+
+        Card { UpdateCard(texts = remember { UpdateTexts(AppLanguage.polish.value) }) }
 
         StudioBadge(color = colors.muted)
 
@@ -283,6 +294,38 @@ private fun SegChip(label: String, selected: Boolean, onClick: () -> Unit, modif
     }
 }
 
+/** Język aplikacji: jak w telefonie, polski albo angielski. */
+@Composable
+private fun LanguageCard() {
+    val context = LocalContext.current
+    val chosen = AppLanguage.chosen(context)
+    Card {
+        // Nazwa po obu stronach, żeby dało się ją znaleźć także w obcym języku.
+        Text(tr("Język · Language", "Language · Język"), style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf(null to tr("Telefon", "Phone"), "pl" to "Polski", "en" to "English").forEach { (tag, name) ->
+                SegChip(
+                    label = name,
+                    selected = tag == chosen,
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        AppLanguage.choose(context, tag)
+                        // Od Androida 13 ekran odświeża sam system.
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) (context as? Activity)?.recreate()
+                    },
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            tr("„Telefon”: aplikacja mówi językiem telefonu.", "“Phone”: the app follows the language of the phone."),
+            style = MaterialTheme.typography.bodyMedium,
+            color = LocalDrinkColors.current.muted,
+        )
+    }
+}
+
 @Composable
 private fun AddTypeDialog(onDismiss: () -> Unit, onConfirm: (DrinkType) -> Unit) {
     var name by remember { mutableStateOf("") }
@@ -293,15 +336,15 @@ private fun AddTypeDialog(onDismiss: () -> Unit, onConfirm: (DrinkType) -> Unit)
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Nowy typ trunku") },
+        title = { Text(tr("Nowy typ trunku", "New type of drink")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(name, { name = it }, label = { Text("Nazwa") }, singleLine = true)
+                OutlinedTextField(name, { name = it }, label = { Text(tr("Nazwa", "Name")) }, singleLine = true)
                 OutlinedTextField(emoji, { emoji = it.take(2) }, label = { Text("Emoji") }, singleLine = true)
-                OutlinedTextField(volume, { volume = it.filter(Char::isDigit) }, label = { Text("Objętość (ml)") }, singleLine = true)
+                OutlinedTextField(volume, { volume = it.filter(Char::isDigit) }, label = { Text(tr("Objętość (ml)", "Volume (ml)")) }, singleLine = true)
                 OutlinedTextField(
                     abv, { abv = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
-                    label = { Text("Moc (%)") }, singleLine = true, isError = parsedAbv == null,
+                    label = { Text(tr("Moc (%)", "Strength (%)")) }, singleLine = true, isError = parsedAbv == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
             }
@@ -313,16 +356,16 @@ private fun AddTypeDialog(onDismiss: () -> Unit, onConfirm: (DrinkType) -> Unit)
                 onConfirm(
                     DrinkType(
                         id = "custom_${System.currentTimeMillis()}",
-                        name = name.ifBlank { "Własny trunek" },
+                        name = name.ifBlank { tr("Własny trunek", "My drink") },
                         emoji = emoji.ifBlank { "🥤" },
                         volumeMl = v,
                         abv = a,
                         custom = true,
                     )
                 )
-            }) { Text("Dodaj") }
+            }) { Text(tr("Dodaj", "Add")) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Anuluj") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Anuluj", "Cancel")) } },
     )
 }
 
@@ -337,10 +380,10 @@ private fun ThemeCard(
     var confirmGrazyna by remember { mutableStateOf(false) }
 
     Card {
-        Text("Motyw", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Motyw", "Theme"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Wygląd, teksty, dźwięki powiadomień i widget.",
+            tr("Wygląd, teksty, dźwięki powiadomień i widget.", "Look, texts, notification sounds and widget."),
             style = MaterialTheme.typography.bodyMedium,
             color = colors.muted,
         )
@@ -361,13 +404,13 @@ private fun ThemeCard(
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            "🔞 Grażyna (eksperymentalny): memiczna, wulgarna „wkurzona żona” – patelnia, kapeć i gderanie w powiadomieniach.",
+            tr("🔞 Grażyna (eksperymentalny): memiczna, wulgarna „wkurzona żona” – patelnia, kapeć i gderanie w powiadomieniach.", "🔞 Grażyna (experimental): a foul-mouthed “angry wife” straight from a meme, with a frying pan, a slipper and nagging notifications."),
             style = MaterialTheme.typography.bodyMedium,
             color = colors.muted,
         )
         if (current == AppTheme.GRAZYNA) {
             Spacer(Modifier.height(14.dp))
-            Text("Poziom wulgarności", style = MaterialTheme.typography.bodyMedium, color = colors.muted)
+            Text(tr("Poziom wulgarności", "How much swearing"), style = MaterialTheme.typography.bodyMedium, color = colors.muted)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Vulgarity.entries.forEach { v ->
@@ -381,8 +424,8 @@ private fun ThemeCard(
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                if (vulgarity == Vulgarity.MAX) "Wszystkie przekleństwa: „ja pierdolę”, „najebany”, „w pizdu”…"
-                else "Ksywki i „kurwa”, bez najcięższych przekleństw.",
+                if (vulgarity == Vulgarity.MAX) tr("Wszystkie przekleństwa: „ja pierdolę”, „najebany”, „w pizdu”…", "All the swearing: “fucking hell”, “shitfaced”…")
+                else tr("Ksywki i „kurwa”, bez najcięższych przekleństw.", "Names and “damn it”, without the heaviest swearing."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.muted,
             )
@@ -392,21 +435,26 @@ private fun ThemeCard(
     if (confirmGrazyna) {
         AlertDialog(
             onDismissRequest = { confirmGrazyna = false },
-            title = { Text("Włączyć Grażynę? 🍳") },
+            title = { Text(tr("Włączyć Grażynę? 🍳", "Turn on Grażyna? 🍳")) },
             text = {
                 Text(
-                    "Eksperymentalny motyw 18+ z wulgaryzmami i memicznym humorem. Zmienia wygląd, teksty, " +
-                        "dźwięki i widget oraz włącza przypomnienia w ciągu dnia. Domyślnie bez hamulców – " +
-                        "poziom wulgarności możesz złagodzić w Ustawieniach. Wrócić możesz w każdej chwili."
+                    tr(
+                        "Eksperymentalny motyw 18+ z wulgaryzmami i memicznym humorem. Zmienia wygląd, teksty, " +
+                            "dźwięki i widget oraz włącza przypomnienia w ciągu dnia. Domyślnie bez hamulców – " +
+                            "poziom wulgarności możesz złagodzić w Ustawieniach. Wrócić możesz w każdej chwili.",
+                        "An experimental 18+ theme with swearing and meme humour. It changes the look, the texts, " +
+                            "the sounds and the widget, and turns on reminders during the day. No brakes by default; " +
+                            "you can tone the swearing down in Settings and switch back at any time.",
+                    ),
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
                     confirmGrazyna = false
                     onPick(AppTheme.GRAZYNA)
-                }) { Text("Dawaj, niech gdera") }
+                }) { Text(tr("Dawaj, niech gdera", "Go on, let her nag")) }
             },
-            dismissButton = { TextButton(onClick = { confirmGrazyna = false }) { Text("Anuluj") } },
+            dismissButton = { TextButton(onClick = { confirmGrazyna = false }) { Text(tr("Anuluj", "Cancel")) } },
         )
     }
 }
@@ -449,13 +497,13 @@ private fun KropiRow(checked: Boolean, onChange: (Boolean) -> Unit) {
     // Sprawdzane przy każdym wejściu na ekran (np. po zainstalowaniu Kropi w tle).
     val version = remember { KropiSync.installedVersion(context) }
     val status = when {
-        version == null -> "Nie znaleziono Kropi na tym telefonie."
+        version == null -> tr("Nie znaleziono Kropi na tym telefonie.", "Kropi is not on this phone.")
         version < KropiSync.MIN_VERSION_WITH_TIME ->
-            "Kropi jest za stara na wpisy wsteczne – trunki z datą wsteczną nie zostaną przekazane. Zaktualizuj Kropi do 1.14+."
-        else -> "Każdy zalogowany trunek trafia też do Kropi jako alkohol (podnosi tam dzienny cel wody)."
+            tr("Kropi jest za stara na wpisy wsteczne – trunki z datą wsteczną nie zostaną przekazane. Zaktualizuj Kropi do 1.14+.", "Your Kropi is too old for backdated entries, so they will not be passed on. Update Kropi to 1.14 or newer.")
+        else -> tr("Każdy zalogowany trunek trafia też do Kropi jako alkohol (podnosi tam dzienny cel wody).", "Every drink you log also goes to Kropi as alcohol (it raises the daily water goal there).")
     }
     SettingSwitchRow(
-        title = "Wysyłaj do Kropi 💧",
+        title = tr("Wysyłaj do Kropi 💧", "Send to Kropi 💧"),
         subtitle = status,
         checked = checked && version != null,
         enabled = version != null,
