@@ -93,7 +93,7 @@ fun nudgeInputFor(
 
 /** Wybiera najbardziej sensowne przypomnienie dla danego slotu albo `null`, gdy nie ma powodu. */
 fun decideNudge(i: NudgeInput): Nudge? {
-    val drunk = i.bac.perMille > 0.2
+    val drunk = i.bac.perMille >= DRIVING_LIMIT
     return when (i.slot) {
         NudgeSlot.MIDDAY -> when {
             drunk -> Nudge.DontDrive(i.bac.perMille, i.bac.hoursToSober)

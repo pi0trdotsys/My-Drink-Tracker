@@ -1,6 +1,7 @@
 package com.devqube.drinktracker.data
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -22,6 +23,19 @@ class AlcoholAndFancyTest {
     fun `beer converts to about 2 standard units`() {
         assertEquals(1.9725, toUnits(500.0, 5.0), 1e-9)
         assertEquals(2.465625, toUnits(500.0, 5.0, gramsPerUnit = 8), 1e-9)
+    }
+
+    @Test
+    fun `strength accepts both decimal separators`() {
+        // Regresja: przecinek znikał, więc „4,5” zapisywało się jako 45%.
+        assertEquals(4.5, parseAbv("4,5")!!, 1e-9)
+        assertEquals(4.5, parseAbv("4.5")!!, 1e-9)
+        assertEquals(40.0, parseAbv(" 40 ")!!, 1e-9)
+    }
+
+    @Test
+    fun `strength outside 0 to 100 percent is rejected`() {
+        listOf("", ",", "4,5,6", "450", "-5", "abc", "NaN").forEach { assertNull(it, parseAbv(it)) }
     }
 
     @Test

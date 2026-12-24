@@ -53,6 +53,21 @@ class WeekTest {
     }
 
     @Test
+    fun `date picker opens on today just after midnight`() {
+        // Regresja: DatePicker liczy daty w UTC, więc o 00:30 podsuwał wczoraj i wpis dostawał złą datę.
+        val now = LocalDateTime.of(2026, 11, 20, 0, 30).atZone(zone).toInstant().toEpochMilli()
+        assertEquals(LocalDate.of(2026, 11, 20).toEpochDay() * 86_400_000L, pickerDateMillis(now, zone))
+        assertEquals(now, combineDateTime(pickerDateMillis(now, zone), 0, 30, zone))
+    }
+
+    @Test
+    fun `date picker keeps the local day west of Greenwich`() {
+        val newYork = ZoneId.of("America/New_York")
+        val now = LocalDateTime.of(2026, 11, 19, 21, 0).atZone(newYork).toInstant().toEpochMilli()
+        assertEquals(LocalDate.of(2026, 11, 19).toEpochDay() * 86_400_000L, pickerDateMillis(now, newYork))
+    }
+
+    @Test
     fun `millis until next midnight`() {
         val now = LocalDateTime.of(2026, 11, 19, 23, 0).atZone(zone)
         assertEquals(3_600_000L + 30_000L, millisUntilNextMidnight(now))

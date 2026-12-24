@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -37,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +48,7 @@ import com.devqube.drinktracker.data.KropiSync
 import com.devqube.drinktracker.data.Sex
 import com.devqube.drinktracker.data.Vulgarity
 import com.devqube.drinktracker.data.fmt
+import com.devqube.drinktracker.data.parseAbv
 import com.devqube.drinktracker.data.toUnits
 import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.Card
@@ -288,6 +291,7 @@ private fun AddTypeDialog(onDismiss: () -> Unit, onConfirm: (DrinkType) -> Unit)
     var emoji by remember { mutableStateOf("🥤") }
     var volume by remember { mutableStateOf("330") }
     var abv by remember { mutableStateOf("5") }
+    val parsedAbv = parseAbv(abv)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -297,13 +301,17 @@ private fun AddTypeDialog(onDismiss: () -> Unit, onConfirm: (DrinkType) -> Unit)
                 OutlinedTextField(name, { name = it }, label = { Text("Nazwa") }, singleLine = true)
                 OutlinedTextField(emoji, { emoji = it.take(2) }, label = { Text("Emoji") }, singleLine = true)
                 OutlinedTextField(volume, { volume = it.filter(Char::isDigit) }, label = { Text("Objętość (ml)") }, singleLine = true)
-                OutlinedTextField(abv, { abv = it.filter { c -> c.isDigit() || c == '.' } }, label = { Text("Moc (%)") }, singleLine = true)
+                OutlinedTextField(
+                    abv, { abv = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
+                    label = { Text("Moc (%)") }, singleLine = true, isError = parsedAbv == null,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                )
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(enabled = parsedAbv != null, onClick = {
                 val v = volume.toIntOrNull() ?: 330
-                val a = abv.toDoubleOrNull() ?: 5.0
+                val a = parsedAbv ?: return@TextButton
                 onConfirm(
                     DrinkType(
                         id = "custom_${System.currentTimeMillis()}",

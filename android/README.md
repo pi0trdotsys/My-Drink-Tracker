@@ -35,7 +35,8 @@ Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
   próg ostrzeżenia, przełącznik powiadomień.
 - **Poziom alkoholu we krwi (BAC)** – szacowanie promili wzorem Widmarka na podstawie
   **masy ciała** i płci: `BAC(‰) = g_etanolu / (masa_kg × r) − 0,15 × godziny`.
-  Karta pokazuje promile, ocenę słowną i czas do trzeźwości.
+  Karta pokazuje promile, ocenę słowną i czas do trzeźwości. „Nie prowadź" pojawia się od 0,2‰
+  (polski limit), a przy każdej wartości powyżej zera karta odradza jazdę.
 - **Powiadomienia z planowaniem tygodnia** – po każdym wpisie podpowiadają, ile jeszcze możesz
   wypić, przeliczając pozostały limit na konkretne piwa: „Zostało Ci maksymalnie 2 piwa (…SU),
   zaplanuj to dobrze 📅", a po przekroczeniu „Stop na ten tydzień 🛑 — już więcej nie pij".
