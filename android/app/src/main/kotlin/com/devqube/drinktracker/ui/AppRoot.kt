@@ -24,6 +24,8 @@ import com.devqube.drinktracker.ui.screens.HomeScreen
 import com.devqube.drinktracker.ui.screens.LogScreen
 import com.devqube.drinktracker.ui.screens.SettingsScreen
 import com.devqube.drinktracker.ui.theme.LocalDrinkColors
+import com.devqube.drinktracker.update.UpdateHost
+import com.devqube.drinktracker.update.UpdateTexts
 
 private enum class Tab(val label: String, val icon: ImageVector) {
     HOME("Tydzień", Icons.Default.Home),
@@ -69,4 +71,5 @@ fun AppRoot(vm: AppViewModel, openLogRequests: Int = 0, openUpdatesRequests: Int
             Tab.SETTINGS -> SettingsScreen(vm, content, scrollToUpdatesRequest = openUpdatesRequests)
         }
     }
+    UpdateHost(remember { UpdateTexts(true) })
 }

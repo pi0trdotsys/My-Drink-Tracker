@@ -54,8 +54,10 @@ Powiadomienia „planujące" tydzień, z dźwiękiem brzdęku kieliszków:
   trzeźwych dni z odznakami oraz powiadomienia z charakterem.
 - **Integracja z Kropi** – każdy zalogowany trunek trafia też do aplikacji nawodnienia Kropi
   jako alkohol (szczegóły w [`android/README.md`](android/README.md)).
-- **Aktualizacje z poziomu aplikacji** – sprawdza ostatnie wydanie na GitHubie, pobiera APK
-  i weryfikuje sumę SHA-256, pakiet, wersję i podpis.
+- **Aktualizacje z poziomu aplikacji** – aplikacja sama proponuje nową wersję, wypisuje wszystkie
+  zmiany od zainstalowanej (także z pominiętych wydań), pobiera ją, sprawdza (SHA-256, pakiet,
+  wersja, podpis) i instaluje. „Co nowego" i cała historia zostają w aplikacji. Lista zmian jest
+  w [`CHANGELOG.md`](CHANGELOG.md).
 - Eksperymentalny motyw „Grażyna" (18+) z wulgarnym humorem (opcjonalny, po potwierdzeniu).
 
 Pełna lista funkcji jest w [`android/README.md`](android/README.md).

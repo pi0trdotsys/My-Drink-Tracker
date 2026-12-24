@@ -43,7 +43,7 @@ The widget in three sizes – scalable down to 2×1 while keeping all the key in
 - **Home-screen widget** (Glance) – scalable, reads the same data.
 - **Fancy touches** – a golden "shimmer" on the main number, rotating witty lines, a sober-days counter with badges, and notifications with character.
 - **Kropi integration** – every logged drink is also passed to the Kropi hydration app as alcohol (details in [`android/README.md`](android/README.md)).
-- **In-app updates** – checks the latest GitHub release, downloads the APK and verifies its SHA-256, package, version and signature.
+- **In-app updates** – the app offers a new version by itself, lists every change since the installed one (skipped versions included), and downloads, verifies (SHA-256, package, version, signature) and installs it. "What's new" and the full history stay in the app. All changes are in [`CHANGELOG.md`](CHANGELOG.md).
 - An experimental 18+ "Grażyna" theme with vulgar humour (opt-in, behind a confirmation).
 
 The full feature list is in [`android/README.md`](android/README.md).

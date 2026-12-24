@@ -54,9 +54,10 @@ import com.devqube.drinktracker.ui.AppViewModel
 import com.devqube.drinktracker.ui.components.Card
 import com.devqube.drinktracker.ui.components.Eyebrow
 import com.devqube.drinktracker.ui.components.SettingSlider
-import com.devqube.drinktracker.ui.components.UpdateCard
 import kotlin.math.roundToInt
 import com.devqube.drinktracker.ui.theme.LocalDrinkColors
+import com.devqube.drinktracker.update.UpdateCard
+import com.devqube.drinktracker.update.UpdateTexts
 
 @Composable
 fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier, scrollToUpdatesRequest: Int = 0) {
@@ -249,7 +250,7 @@ fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier, scrollToUpda
             }
         }
 
-        UpdateCard()
+        Card { UpdateCard(texts = remember { UpdateTexts(true) }) }
 
         Spacer(Modifier.height(8.dp))
     }

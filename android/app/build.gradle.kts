@@ -12,8 +12,8 @@ android {
         applicationId = "com.devqube.drinktracker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "1.4.0"
     }
 
     buildTypes {
@@ -71,6 +71,6 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
-    // Na JVM org.json z Androida to atrapa – parser wydań GitHuba (UpdateLogic) potrzebuje prawdziwego.
+    // Na JVM org.json z Androida to atrapa – parser wydań GitHuba (UpdateFeed) potrzebuje prawdziwego.
     testImplementation("org.json:json:20240303")
 }
