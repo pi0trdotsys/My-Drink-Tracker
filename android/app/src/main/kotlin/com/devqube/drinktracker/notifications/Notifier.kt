@@ -54,8 +54,6 @@ object Notifier {
     private const val ID_STATUS = 1001
     private const val ID_WEEKLY = 1002
     private const val ID_DAILY = 1003
-    private const val ID_UPDATE = 1004
-    private const val CHANNEL_UPDATES = "updates_v1"
 
     private fun soundUri(context: Context, res: Int): Uri = Uri.parse("android.resource://${context.packageName}/$res")
 
@@ -63,19 +61,13 @@ object Notifier {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(NotificationManager::class.java)
 
-        // Sprzątanie starych kanałów bez własnego dźwięku.
-        listOf("limits", "weekly").forEach { runCatching { nm.deleteNotificationChannel(it) } }
+        // Sprzątanie starych kanałów: bez własnego dźwięku i dawnego kanału aktualizacji (teraz zakłada go UpdateNotice).
+        listOf("limits", "weekly", "updates_v1").forEach { runCatching { nm.deleteNotificationChannel(it) } }
 
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
-
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_UPDATES, "Aktualizacje", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Informacja, że na GitHubie czeka nowa wersja Drink Trackera."
-            }
-        )
 
         AppTheme.entries.forEach { theme ->
             Kind.entries.forEach { kind ->
@@ -155,23 +147,4 @@ object Notifier {
 
     fun notifyNudge(context: Context, title: String, body: String, theme: AppTheme) =
         post(context, ID_DAILY, theme, Kind.DAILY, title, body, if (theme == AppTheme.GRAZYNA) 0xFFFF4FA3.toInt() else 0xFFE3A54B.toInt())
-
-    /** „Dostępna wersja X” – cicho, raz na wersję; kliknięcie otwiera kartę aktualizacji w Ustawieniach. */
-    fun notifyUpdate(context: Context, version: String) {
-        if (!canPost(context)) return
-        val open = PendingIntent.getActivity(
-            context, 1, MainActivity.updatesIntent(context),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
-        val n = NotificationCompat.Builder(context, CHANNEL_UPDATES)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Dostępna aktualizacja Drink Trackera")
-            .setContentText("Wersja $version czeka – dotknij, by pobrać i zainstalować.")
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setColor(0xFFE3A54B.toInt())
-            .setContentIntent(open)
-            .setAutoCancel(true)
-            .build()
-        NotificationManagerCompat.from(context).notify(ID_UPDATE, n)
-    }
 }

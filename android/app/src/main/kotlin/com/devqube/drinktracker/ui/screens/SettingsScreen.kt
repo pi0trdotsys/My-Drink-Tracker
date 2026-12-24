@@ -28,7 +28,6 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,18 +60,13 @@ import com.devqube.drinktracker.update.UpdateCard
 import com.devqube.drinktracker.update.UpdateTexts
 
 @Composable
-fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier, scrollToUpdatesRequest: Int = 0) {
+fun SettingsScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val types by vm.drinkTypes.collectAsStateWithLifecycle()
     val colors = LocalDrinkColors.current
     var showAddType by remember { mutableStateOf(false) }
 
     val scroll = rememberScrollState()
-    // Powiadomienie „dostępna aktualizacja” otwiera Ustawienia przewinięte do karty aktualizacji.
-    LaunchedEffect(scrollToUpdatesRequest) {
-        if (scrollToUpdatesRequest > 0) scroll.animateScrollTo(scroll.maxValue)
-    }
-
     Column(
         modifier
             .fillMaxWidth()

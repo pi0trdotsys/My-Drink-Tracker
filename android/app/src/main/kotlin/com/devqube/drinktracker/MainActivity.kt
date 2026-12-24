@@ -29,9 +29,6 @@ class MainActivity : ComponentActivity() {
     /** Licznik próśb o otwarcie ekranu logowania (np. z przycisku na widgecie). */
     private var openLogRequests by mutableIntStateOf(0)
 
-    /** Licznik próśb o otwarcie karty aktualizacji (z powiadomienia o nowej wersji). */
-    private var openUpdatesRequests by mutableIntStateOf(0)
-
     override fun onCreate(savedInstanceState: Bundle?) {
         showAppSplash()
         super.onCreate(savedInstanceState)
@@ -52,7 +49,7 @@ class MainActivity : ComponentActivity() {
             val vm: AppViewModel = viewModel()
             val settings by vm.settings.collectAsStateWithLifecycle()
             DrinkTrackerTheme(theme = settings.theme, vulgarity = settings.vulgarity) {
-                AppRoot(vm, openLogRequests, openUpdatesRequests)
+                AppRoot(vm, openLogRequests)
             }
         }
     }
@@ -64,20 +61,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleDeepLink(intent: Intent?) {
-        when (intent?.data) {
-            LOG_URI -> openLogRequests++
-            UPDATES_URI -> openUpdatesRequests++
-        }
+        if (intent?.data == LOG_URI) openLogRequests++
     }
 
     companion object {
         /** Osobny URI, żeby PendingIntent przycisku nie zlał się z kliknięciem w resztę widgetu. */
         private val LOG_URI: Uri = Uri.parse("drinktracker://log")
-        private val UPDATES_URI: Uri = Uri.parse("drinktracker://updates")
 
         fun logIntent(context: Context): Intent = deepLink(context, LOG_URI)
-
-        fun updatesIntent(context: Context): Intent = deepLink(context, UPDATES_URI)
 
         private fun deepLink(context: Context, uri: Uri): Intent =
             Intent(context, MainActivity::class.java)
