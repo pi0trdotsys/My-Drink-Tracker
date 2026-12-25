@@ -2,6 +2,14 @@
 
 Te same opisy pokazuje aplikacja przed aktualizacją i po niej.
 
+## Następna wersja
+
+- Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
+
+### English
+
+- The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
+
 ## 1.5.0
 
 ### Nowości
